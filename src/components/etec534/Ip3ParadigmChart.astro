@@ -1,0 +1,620 @@
+---
+/**
+ * Ip3ParadigmChart — ETEC 534, IP#3.
+ *
+ * Table 6-1 from de Castell & Luke (1986, pp. 90–91), retyped, with four things
+ * added to it: a column for Ivan Illich, a column for what came after the
+ * technocratic paradigm (filled in only from Watters, 2021), a column for me, and
+ * a row for tools and technologies. The added columns run in time order, like the
+ * book's: Illich wrote in 1971, the personalized learning products are from the
+ * 2010s, and the last column is my classroom now.
+ *
+ * It is set the way the book sets it: a double rule above and below the
+ * authors' columns, a single rule under the column names, hanging indents and
+ * no vertical rules. Everything I added sits on one shaded band that runs down
+ * the right-hand side and along the foot, outside the book's double rules, so
+ * the reader can always tell the printed chart from what was added to it. Two
+ * APA column spanners say the same thing in words: "Retyped from de Castell and
+ * Luke (1986)" over the book's columns and "Added" over the rest. It uses the
+ * blog's own type and colours and follows the light and dark themes.
+ *
+ * It stays a real <table>, so the words can be selected, searched and read by a
+ * screen reader. Under 1280px the seven columns will not fit, and each category
+ * becomes its own block with the column names written above the entries. The
+ * spanners are hidden with the rest of the header there, so each block repeats
+ * them as small labels (cells that only show at that width and are hidden from
+ * screen readers, which still get the real header). The ARIA roles keep it a
+ * table for assistive tech once `display` has changed. The empty corner cell
+ * stays a cell, so the column headers line up with the body. The column widths
+ * sit on <col> elements, because a fixed-layout table takes its widths from the
+ * first row, and the first row is now the spanners.
+ *
+ * It is set out as an APA 7 table: the number in bold and the title in italics
+ * above it, and a note under it that credits the source of
+ * the book's table. Citations are APA 7 author–date, matching the reference
+ * list in the post:
+ *   Illich, 1971/1973a = Deschooling Society, Penguin Education edition
+ *   Illich, 1973b      = Tools for Conviviality, Harper & Row edition
+ *   Watters, 2021; de Castell & Luke, 1986
+ * In each cell the first citation of a source gives the author and year. A later
+ * quotation from the same source in that cell gives only the page, as in a
+ * paragraph where the source is already clear.
+ */
+
+type Row = {
+	label: string;
+	classical: string;
+	progressive: string;
+	/** The two entries the book prints between Progressive and Technocratic. */
+	between?: string;
+	technocratic: string;
+	/** What came after the technocratic paradigm, from Watters (2021) only. */
+	personalized: string;
+	illich: string;
+	/** My own column, from what I have written about my teaching. No citations, since it is me. */
+	me: string;
+};
+
+/* A citation. The text goes in as HTML, so "&" is escaped. A no-break space ties
+   "p." or "pp." to its number and holds "de Castell" together, and a word joiner
+   after an en dash keeps a page range on one line; a long citation can still
+   wrap between its parts. */
+const ref = (s: string) =>
+	`<span class="ref">(${s
+		.replace(/&/g, "&amp;")
+		.replace(/\b(pp?)\. /g, "$1.\u00a0")
+		.replace(/(\d)[-–](\d)/g, "$1–\u2060$2")
+		.replace(/\bde Castell/g, "de\u00a0Castell")})</span>`;
+
+/* Typographer's quotes, to match the ones in the book's own entries. Only the
+   text is touched; the tags (the reference spans and <wbr>) pass through. */
+const curl = (html: string) => {
+	let prev = " ";
+	return html
+		.split(/(<[^>]*>)/)
+		.map((part) => {
+			if (part.startsWith("<")) return part;
+			let out = "";
+			for (const ch of part) {
+				if (ch === '"') out += /[\s([–—-]/.test(prev) ? "“" : "”";
+				else if (ch === "'") out += /[\s([“]/.test(prev) ? "‘" : "’";
+				else out += ch;
+				prev = ch;
+			}
+			return out;
+		})
+		.join("");
+};
+
+const rows: Row[] = [
+	{
+		label: "Philosophy",
+		classical:
+			"Education as cultivation of the “civilized” person with the “instincts of a gentleman”",
+		progressive: "Education as “growth”–the natural “unfolding” of the child",
+		technocratic: "Education as effective performance, behavior modification",
+		personalized: `Learning "personalized": each student moving "at their own pace" to mastery ${ref("Watters, 2021, pp. 8–9")}, "the pinnacle of a long-running dream of education technology" ${ref("p. 255")}.`,
+		illich: `Learning as "unhampered participation in a meaningful setting" ${ref("Illich, 1971/1973a, p. 44")}, a right that is "curtailed by the obligation to attend school" ${ref("p. 7")}.`,
+		me: `Meaning is made between people, ideas, tools and experiences over time; learning is a living process that grows (and doesn't always have to be perfect).`,
+	},
+	{
+		label: "Psychology",
+		classical:
+			"Plato: Faculty psychology: reason, will, emotion. Learning by imitation. Reason must subdue the passions",
+		progressive:
+			"Dewey: The mind as unfolding organism, social theory of mind (organism/<wbr>environment transaction)",
+		between: "Thorndike: Empiricism, testing",
+		technocratic:
+			"Skinner: The mind as mechanism, learning through reinforcement (behavior modification)",
+		personalized: `Watters traces Skinner's idea of reinforcement into software designed to prompt particular responses, like clicking a notification ${ref("Watters, 2021, p. 251")}. "Technologies of behaviorism are central to personalization" ${ref("p. 254")}.`,
+		illich: `Illich asks how pupils come to believe that learning depends on being taught ${ref("Illich, 1971/1973a, pp. 9–11")}. A child picking up a first language is his example of casual learning ${ref("p. 20")}. He credits Paul Goodman, a critic of teaching machines ${ref("Watters, 2021, pp. 217–222")}, with making him rethink his argument ${ref("Illich, 1971/1973a, p. 8")}.`,
+		me: `Principled eclecticism: constructivism, Vygotsky and the ZPD, and a little social cognitive theory. Learning is not a solo activity, even if it feels like one.`,
+	},
+	{
+		label: "Sociology",
+		classical: "Aristocracy",
+		progressive: "Democracy",
+		technocratic: "Individualism/<wbr>pluralism",
+		personalized: `Technology companies "extract massive amounts of data" to run their services ${ref("Watters, 2021, p. 252")}, and Silicon Valley "has turned its attention to education reform" ${ref("p. 254")}.`,
+		illich: `A convivial society gives its members room for "the most autonomous action by means of tools least controlled by others" ${ref("Illich, 1973b, p. 20")}. Illich desires to end the school's monopoly on education just as the state once ended the monopoly of a church ${ref("Illich, 1971/1973a, p. 18")}.`,
+		me: `Bureaucracy: As a public school employee in Prince Rupert, I balance my own autonomy with practices set by others above me, and the two sometimes contradict each other.`,
+	},
+	{
+		label: "Conception of literacy",
+		classical:
+			"Literacy as literature, detailed analysis of exemplary texts, specification of precise rules and principles, explicit attention to rhetorical appropriateness",
+		progressive: "Literacy as self-expression, communication as social interaction",
+		technocratic: "Functional literacy, “survival skills,” minimum competence",
+		personalized: `Literacy as code: reading and writing in symbols a computer can follow. Watters asks what happens when computational thinking becomes "the privileged way of knowing" ${ref("Watters, 2021, p. 260")}. The mind as a machine.`,
+		illich: `A skill like any other: drilled for a motivated learner, or picked up through use ${ref("Illich, 1971/1973a, p. 20")}. Most people who "read widely, and with pleasure, merely believe that they learned to do so in school" ${ref("p. 20")}.`,
+		me: `As a musician and educator, I see reading, writing and listening develop through the study of exemplars, ongoing self-directed practice and self-expression rooted in improvisation.`,
+	},
+	{
+		label: "Attitude to education",
+		classical: "Intrinsic worth",
+		progressive: "Subjective/<wbr>social significance",
+		technocratic: "Instrumental value",
+		personalized: `Schooling as "chained to its moribund methods," with a more automated classroom sold as inevitable, a claim Watters calls "the teleology of ed tech" ${ref("Watters, 2021, p. 11")}.`,
+		illich: `When people come to depend on instruction packaged for them, "learning thus becomes a commodity" ${ref("Illich, 1973b, p. 59")}. A pupil can come to confuse "a diploma with competence" ${ref("Illich, 1971/1973a, p. 9")}.`,
+		me: `Intrinsic worth: education that results in abilities and skills that transfer. Instructional design alone can't guarantee either; they come from aligning what someone learns with their own trajectory.`,
+	},
+	{
+		label: "Curriculum",
+		classical:
+			"Exemplary texts: (1) the Bible; (2) the Classics; (3) the English literature “greats”; (4) North American “classics,” grammar texts, handwriting, spelling, pronunciation",
+		progressive:
+			"“Adventure” stories; civics; self-generated text; idiom of “ordinary language”",
+		technocratic:
+			"Decontextualized subskills of literate competence. Systematic programmed instruction guided by behavioral objectives",
+		personalized: `Content cut into "the smallest possible pieces" ${ref("Watters, 2021, p. 246")}, or "bite-sized" lessons ${ref("p. 14")}.`,
+		illich: `None that is obligatory ${ref("Illich, 1971/1973a, p. 78")}. The first question changes from "What should someone learn?" to "What kinds of things and people might learners want to be in contact with in order to learn?" ${ref("p. 80")}.`,
+		me: `In my grade 4/5 class, it is B.C.'s curriculum, where students at the same level work toward different grade standards; outside the institution, it is a living guide to my goals, based on my current state.`,
+	},
+	{
+		label: "Pedagogy",
+		classical:
+			"Rote learning: oral recitation; copying; imitation of “correct speech and writing”; direct instruction",
+		progressive:
+			"Projects: “experiential” education; teacher/<wbr>pupil interaction; teacher as “guide”; “discovery” method. Socialized instruction",
+		between: "Vocational education",
+		technocratic:
+			"Streaming; “mastery learning” of common set of objectives. Learning “packages” with teacher as (preprogrammed) facilitator. Programmed instruction",
+		personalized: `Adaptive software that lets students "move through content at their own pace" ${ref("Watters, 2021, p. 252")} and claims to respond faster "than a human teacher or even a human tutor could" ${ref("pp. 254–255")}.`,
+		illich: `Four learning webs that give learners access to "things, models, peers and elders" ${ref("Illich, 1971/1973a, pp. 79, 81")}.`,
+		me: `I mix direct instruction and modelling with hands-on, game-like learning, guided or independent, centered around student choice and adapted to each student's level.`,
+	},
+	{
+		label: "Evaluation",
+		classical: "Connoisseurship model: oration; oral reading; direct questioning",
+		progressive:
+			"Local, classroom tests; written tests stressed over oration; products (of “projects”); social skills stressed",
+		technocratic:
+			"Meeting behavioral objectives. Objective standardized testing (mass-scale)",
+		personalized: `Ongoing data collection, with predictive analytics that promise "to identify struggling students" ${ref("Watters, 2021, p. 252")}.`,
+		illich: `Judging people by tested skills, like typing, not by "educational pedigree" ${ref("Illich, 1971/1973a, p. 93")}. Personal growth "is not a measurable entity" ${ref("p. 45")}.`,
+		me: `Formative and summative, evaluation can be context dependent and shift depending on the learning's perceived intrinsic value and the student's or institution's individual needs.`,
+	},
+	{
+		label: "Outcome",
+		classical: "Domestication",
+		progressive: "Socialization",
+		technocratic: "Individualism/<wbr>commoditization",
+		personalized: `Influence: learners shaped by "technologies of behaviorism" ${ref("Watters, 2021, p. 254")}. Watters asks how personalized learning might "enhance or impede freedom" ${ref("p. 18")}.`,
+		illich: `Conviviality. Or, in his own warning, "a 'brave new world' dominated by well-intentioned administrators of programmed instruction" ${ref("Illich, 1971/1973a, p. 104")}.`,
+		me: `Agency: students who can question what a tool hands them and reflect on their own learning, with room to explore their own cultural identity.`,
+	},
+];
+
+/* The row the chart does not have. All its entries are mine, so all of them are typed. */
+const tools = {
+	label: "Tools and tech\u00adnologies",
+	classical: `Textbooks, dictionaries, copying phrases out for penmanship and reading aloud to an examiner ${ref("de Castell & Luke, 1986, pp. 92–95")}.`,
+	progressive: `Silent reading, libraries, moving pictures and radio programs talked about in class ${ref("de Castell & Luke, 1986, pp. 98–99")}.`,
+	technocratic: `Packaged reading systems with adjunct worksheets and diagnostic tests ${ref("de Castell & Luke, 1986, pp. 101–102")}, and Skinner's arithmetic machine ${ref("Watters, 2021, pp. 19–20")}.`,
+	personalized: `Khan Academy videos ${ref("Watters, 2021, p. 1")}; adaptive learning software (DreamBox etc.), behavior management software (e.g., ClassDojo), predictive analytics software (e.g., Civitas Learning) ${ref("p. 252")}.`,
+	illich: `Tape recorders and blank tapes in place of TV ${ref("Illich, 1971/1973a, pp. 79–80")}, a computer for matching peers ${ref("p. 95")}.`,
+	me: `Creating, using or modifying what is available to fit my needs. A Gr. 2 smartboard math game, shared iPad apps, co-creation digital tools. Institutional tools as required for record keeping and reporting.`,
+};
+---
+
+<figure class="pc not-prose">
+	<table class="pc-table" role="table" aria-describedby="pc-caption">
+		<caption>
+			<span class="pc-num">Table 1</span>
+			<span class="pc-title">Classical, Progressive, and Technocratic Paradigms, With My Additions</span>
+		</caption>
+		<colgroup>
+			<col class="c-corner" />
+		</colgroup>
+		<colgroup>
+			<col class="c-cl" />
+			<col class="c-pr" />
+			<col class="c-mid" />
+			<col class="c-te" />
+		</colgroup>
+		<colgroup>
+			<col class="c-il" />
+			<col class="c-pz" />
+			<col class="c-me" />
+		</colgroup>
+		<thead role="rowgroup">
+			<tr role="row" class="spanners">
+				<td class="corner" role="cell"></td>
+				<th scope="colgroup" role="columnheader" colspan="4" aria-colspan="4" class="grp-book">
+					Retyped from de&nbsp;Castell and Luke (1986)
+				</th>
+				<th scope="colgroup" role="columnheader" colspan="3" aria-colspan="3" class="add grp-add">
+					Added
+				</th>
+			</tr>
+			<tr role="row" class="names">
+				<td class="corner" role="cell"></td>
+				<th scope="col" role="columnheader" class="cl">Classical</th>
+				<th scope="col" role="columnheader" class="pr">Progressive</th>
+				<th scope="col" role="columnheader" class="mid">
+					<span class="sr-only">Between Progressive and Technocratic</span>
+				</th>
+				<th scope="col" role="columnheader" class="te">Technocratic</th>
+				<th scope="col" role="columnheader" class="add il">Illich</th>
+				<th scope="col" role="columnheader" class="add pz">
+					Personalized Perspective
+					<small>what came after the technocratic? (my reading of Watters, 2021)</small>
+				</th>
+				<th scope="col" role="columnheader" class="add me">Me</th>
+			</tr>
+		</thead>
+		<tbody role="rowgroup">
+			{
+				rows.map((r, i) => (
+					<tr role="row" class={i === rows.length - 1 ? "last" : undefined}>
+						<th scope="row" role="rowheader">
+							{r.label}
+						</th>
+						<td class="grp" aria-hidden="true">
+							Retyped from de&nbsp;Castell and Luke (1986)
+						</td>
+						<td role="cell" class="cl" data-col="Classical" set:html={curl(r.classical)} />
+						<td role="cell" class="pr" data-col="Progressive" set:html={curl(r.progressive)} />
+						{r.between ? (
+							<td role="cell" class="mid" data-col="Between the two" set:html={curl(r.between)} />
+						) : (
+							<td role="cell" class="mid is-empty" />
+						)}
+						<td role="cell" class="te" data-col="Technocratic" set:html={curl(r.technocratic)} />
+						<td class="grp add" aria-hidden="true">
+							Added
+						</td>
+						<td role="cell" class="add il" data-col="Illich" set:html={curl(r.illich)} />
+						<td role="cell" class="add pz" data-col="Personalized Perspective" set:html={curl(r.personalized)} />
+						<td role="cell" class="add me" data-col="Me" set:html={curl(r.me)} />
+					</tr>
+				))
+			}
+			<tr role="row" class="added">
+				<th scope="row" role="rowheader" class="add">
+					{tools.label}
+					<small>My addition to Table 6-1</small>
+				</th>
+				<td role="cell" class="add cl" data-col="Classical" set:html={curl(tools.classical)} />
+				<td role="cell" class="add pr" colspan="2" data-col="Progressive" set:html={curl(tools.progressive)} />
+				<td role="cell" class="add te" data-col="Technocratic" set:html={curl(tools.technocratic)} />
+				<td role="cell" class="add il" data-col="Illich" set:html={curl(tools.illich)} />
+				<td role="cell" class="add pz" data-col="Personalized Perspective" set:html={curl(tools.personalized)} />
+				<td role="cell" class="add me" data-col="Me" set:html={curl(tools.me)} />
+			</tr>
+		</tbody>
+	</table>
+	<figcaption id="pc-caption"><em>Note.</em> Adapted from Table 6-1 in de Castell and Luke (1986, pp. 90–91).</figcaption>
+</figure>
+
+<style>
+	/*
+	 * The colours come from the page, so the chart follows the light and dark
+	 * themes: the rules and text use the current text colour, and the additions
+	 * sit on a light wash of the blog's link teal.
+	 */
+	.pc {
+		--pc-rule: currentColor;
+		--pc-hair: color-mix(in srgb, currentColor 24%, transparent);
+		--pc-muted: color-mix(in srgb, currentColor 74%, transparent);
+		--pc-added: oklch(55.44% 0.0431 185.69 / 0.13);
+		/* Inner padding of a shaded cell, and the book's hanging indent. */
+		--pc-pad: 0.8rem;
+		--pc-hang: 0.8em;
+		margin: 2.5rem 0 2.75rem;
+	}
+	:global(.dark) .pc {
+		--pc-added: oklch(72% 0.05 185.69 / 0.12);
+	}
+
+	.pc-table {
+		width: 100%;
+		margin: 0;
+		border-collapse: separate;
+		border-spacing: 0;
+		table-layout: fixed;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: inherit;
+	}
+
+	/* The APA table number in bold, with the title in italics on the line below. */
+	.pc-table caption {
+		caption-side: top;
+		text-align: left;
+		font-size: 1.0625rem;
+		line-height: 1.45;
+		padding: 0 0 0.6rem;
+	}
+	.pc-num {
+		display: block;
+		font-weight: 700;
+	}
+	.pc-title {
+		display: block;
+		margin-top: 0.15rem;
+		font-style: italic;
+	}
+
+	.pc-table th,
+	.pc-table td {
+		padding: 0.7rem 0.85rem 0.8rem 0;
+		text-align: left;
+		vertical-align: top;
+		font-weight: 400;
+		border: 0;
+		background: none;
+		overflow-wrap: normal;
+		word-break: normal;
+	}
+	.pc-table th[scope] {
+		font-weight: 600;
+	}
+
+	/* Everything I added sits on the same shade. */
+	.pc-table .add {
+		background-color: var(--pc-added);
+	}
+
+	/* The labels repeated in each block only show under 1280px, where the header
+	   with the spanners is hidden. */
+	.pc-table td.grp {
+		display: none;
+	}
+
+	.pc-table small {
+		display: block;
+		margin-top: 0.2rem;
+		font-size: 0.75rem;
+		font-weight: 400;
+		line-height: 1.35;
+		color: var(--pc-muted);
+	}
+
+	/* The page references arrive through set:html, so they need a global selector. */
+	.pc-table :global(.ref) {
+		font-size: 0.8em;
+		color: var(--pc-muted);
+	}
+
+	/* An APA table note: flush left under the table, with "Note." in italics. */
+	.pc figcaption {
+		margin: 0.9rem 0 0;
+		max-width: 60rem;
+		font-size: 0.875rem;
+		line-height: 1.6;
+		color: var(--pc-muted);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	/* ---- 1280px and up: the chart as a table ----------------------------------
+	   Set the way the book sets it: a double rule above and below the authors'
+	   columns, a single rule under the column names, hanging indents and no
+	   vertical rules. The shaded additions sit outside the double rules, down the
+	   right-hand side and along the foot. These rules only apply here, so the
+	   narrower layouts below never have to undo them. */
+
+	@media (width >= 1280px) {
+		/* Column widths, on the <col> elements. The table is fixed-layout, so these
+		   are the whole story. Measured: this split gives the shortest chart without
+		   "Empiricism," or a category name overflowing its column. */
+		.pc-table .c-corner {
+			width: 7.5%;
+		}
+		.pc-table .c-cl {
+			width: 13%;
+		}
+		.pc-table .c-pr {
+			width: 10%;
+		}
+		.pc-table .c-mid {
+			width: 7%;
+		}
+		.pc-table .c-te {
+			width: 12.5%;
+		}
+		.pc-table .c-il {
+			width: 19%;
+		}
+		.pc-table .c-pz {
+			width: 16.5%;
+		}
+		.pc-table .c-me {
+			width: 14.5%;
+		}
+
+		/* The two column spanners say whose words sit in the columns below. The
+		   book's spanner sits above its double rule, outside the printed table, and
+		   the shaded band starts with "Added". */
+		.pc-table thead tr.spanners > * {
+			padding-top: 0.55rem;
+			padding-bottom: 0.4rem;
+			font-size: 0.8125rem;
+			line-height: 1.35;
+			color: var(--pc-muted);
+		}
+
+		/* The column names, with a single rule under them. */
+		.pc-table thead tr.names > * {
+			font-size: 0.9375rem;
+			padding-top: 0.5rem;
+			padding-bottom: 0.55rem;
+			border-bottom: 1px solid var(--pc-rule);
+		}
+		/* The book's double rule runs over its own columns only. */
+		.pc-table thead tr.names > :not(.add) {
+			border-top: 3px double var(--pc-rule);
+		}
+		/* A clear border as deep as the double rule, so all the column names line up. */
+		.pc-table thead tr.names > .add {
+			border-top: 3px solid transparent;
+		}
+
+		/* Hanging indent, as printed. */
+		.pc-table tbody td {
+			padding-left: var(--pc-hang);
+			text-indent: calc(-1 * var(--pc-hang));
+		}
+		/* The narrow middle column: less indent and a tighter gutter, so "Empiricism," fits. */
+		.pc-table tbody td.mid {
+			--pc-hang: 0.35em;
+			padding-right: 0.5rem;
+		}
+
+		/* Rows are parted by a faint dashed line, like the blog's other tables. */
+		.pc-table tbody tr + tr > * {
+			border-top: 1px dashed var(--pc-hair);
+		}
+		/* The book's closing double rule, under Outcome, again over its own columns. */
+		.pc-table tbody tr.last > :not(.add) {
+			border-bottom: 3px double var(--pc-rule);
+		}
+
+		.pc-table .add {
+			padding-left: var(--pc-pad);
+			padding-right: var(--pc-pad);
+		}
+		.pc-table tbody td.add {
+			padding-left: calc(var(--pc-pad) + var(--pc-hang));
+		}
+		/* Under the closing double rule a dashed line would only crowd it. */
+		.pc-table tbody tr.added > :not(.pz, .il, .me) {
+			border-top-color: transparent;
+		}
+		.pc-table tbody tr.added > * {
+			padding-bottom: 1rem;
+		}
+	}
+
+	/* ---- under 1280px: one block per category ---------------------------------
+	   Seven columns stop fitting at about 1280px. Each category then becomes a
+	   block: its name over a rule, the book's entries side by side, and the
+	   shaded band of additions underneath. The grid has 18 tracks so that the
+	   book's four columns (5 + 5 + 3 + 5) and the three added ones (6 each)
+	   both fill the width, and Technocratic stays put from block to block. */
+
+	@media (width < 1280px) {
+		.pc-table,
+		.pc-table tbody,
+		.pc-table caption {
+			display: block;
+			width: auto;
+		}
+		/* The book's opening double rule, under the table number and title. */
+		.pc-table caption {
+			border-bottom: 3px double var(--pc-rule);
+		}
+		.pc-table colgroup {
+			display: none;
+		}
+		/* The column names are written above each entry instead. */
+		.pc-table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+		}
+		.pc-table tbody tr {
+			display: grid;
+			grid-template-columns: repeat(18, minmax(0, 1fr));
+			padding-bottom: 1.1rem;
+		}
+		/* The book's closing double rule, after Outcome. */
+		.pc-table tbody tr.last {
+			border-bottom: 3px double var(--pc-rule);
+		}
+		.pc-table tbody th {
+			display: block;
+			grid-column: 1 / -1;
+			margin-bottom: 0.4rem;
+			padding: 0.9rem 0 0.4rem;
+			border-bottom: 1px solid var(--pc-rule);
+			font-size: 1rem;
+		}
+		.pc-table tbody td {
+			display: block;
+			padding: 0.35rem 0.85rem 0.6rem;
+		}
+		.pc-table tbody td.add {
+			padding: 0.6rem var(--pc-pad) 0.8rem;
+		}
+		.pc-table tbody td::before {
+			content: attr(data-col);
+			display: block;
+			margin-bottom: 0.15rem;
+			font-size: 0.75rem;
+			font-weight: 600;
+			color: var(--pc-muted);
+		}
+		.pc-table tbody td.cl,
+		.pc-table tbody td.pr,
+		.pc-table tbody td.te {
+			grid-column: span 5;
+		}
+		.pc-table tbody td.mid {
+			grid-column: span 3;
+		}
+		.pc-table tbody td.pz,
+		.pc-table tbody td.il,
+		.pc-table tbody td.me {
+			grid-column: span 6;
+		}
+
+		/* The spanners, repeated in each block: one label over the book's entries
+		   and one at the top of the shaded band. */
+		.pc-table tbody td.grp {
+			display: block;
+			grid-column: 1 / -1;
+			padding: 0.1rem 0.85rem 0;
+			font-size: 0.75rem;
+			font-style: italic;
+			line-height: 1.35;
+			color: var(--pc-muted);
+		}
+		.pc-table tbody td.grp::before {
+			content: none;
+		}
+		.pc-table tbody td.grp.add {
+			padding: 0.65rem var(--pc-pad) 0;
+		}
+
+		/* The added row: one shaded block, its name included. */
+		.pc-table tbody tr.added {
+			padding-bottom: 0;
+		}
+		.pc-table tbody tr.added > th {
+			margin-bottom: 0;
+			padding: 0.85rem var(--pc-pad) 0.45rem;
+		}
+		.pc-table tbody tr.added td.pr {
+			grid-column: span 8;
+		}
+	}
+
+	/* ---- under 720px: every entry takes the full width ---- */
+
+	@media (width < 720px) {
+		.pc-table {
+			font-size: 0.9rem;
+		}
+		.pc-table tbody tr {
+			display: block;
+		}
+		.pc-table tbody td.is-empty {
+			display: none;
+		}
+	}
+</style>
