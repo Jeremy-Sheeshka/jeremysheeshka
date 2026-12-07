@@ -1,0 +1,99 @@
+---
+/**
+ * RefHighlight: follow a citation, find the reference.
+ *
+ * When a reader clicks an in-text citation (a link to #ref-…), the entry it
+ * points to in the reference list gets a soft shaded band once the page has
+ * finished scrolling there. The band holds for a moment, then fades. It is
+ * tinted from the theme's own text colour, so it shows on every background
+ * theme (cream, sun, cinnabar, royal blue, green, raw) in light and dark mode.
+ * Clicking the same citation again replays it, and it also runs when a page is
+ * opened at a #ref-… address.
+ *
+ * Usage in a post: import it and place <RefHighlight /> anywhere in the MDX.
+ * It draws nothing itself.
+ */
+---
+
+<style is:global>
+	@keyframes ref-highlight {
+		0%,
+		30% {
+			background-color: color-mix(in srgb, var(--theme-text, currentColor) 16%, transparent);
+			box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--theme-text, currentColor) 16%, transparent);
+		}
+		100% {
+			background-color: transparent;
+			box-shadow: 0 0 0 0.4rem transparent;
+		}
+	}
+	.ref-highlight {
+		border-radius: 0.25rem;
+		animation: ref-highlight 2.4s ease-out;
+	}
+</style>
+
+<script>
+	const CLASS = "ref-highlight";
+	let pending = 0; // only the latest citation clicked gets highlighted
+
+	// Run once the page has stopped scrolling. The site scrolls smoothly, and on
+	// a long post the trip to the reference list takes a second or two.
+	function afterScroll(run: () => void) {
+		const ticket = ++pending;
+		const startY = window.scrollY;
+		const t0 = performance.now();
+		let lastY = startY;
+		let still = 0;
+		let done = false;
+		const finish = () => {
+			if (done) return;
+			done = true;
+			window.removeEventListener("scrollend", finish);
+			if (ticket === pending) run();
+		};
+		window.addEventListener("scrollend", finish, { once: true });
+		// Fallbacks: no scrolling at all (the entry is already in view), or a
+		// browser without scrollend.
+		const tick = () => {
+			if (done) return;
+			const y = window.scrollY;
+			still = y === lastY ? still + 1 : 0;
+			lastY = y;
+			const elapsed = performance.now() - t0;
+			if ((y === startY && elapsed > 150) || (y !== startY && still >= 8) || elapsed > 4000) finish();
+			else requestAnimationFrame(tick);
+		};
+		requestAnimationFrame(tick);
+	}
+
+	function highlight(hash: string) {
+		if (!hash.startsWith("#ref-")) return;
+		const entry = document.getElementById(decodeURIComponent(hash.slice(1)));
+		if (!entry) return;
+		afterScroll(() => {
+			entry.classList.remove(CLASS);
+			void entry.offsetWidth; // restart the animation if it is still running
+			entry.classList.add(CLASS);
+		});
+	}
+
+	// Following a new citation changes the address, which fires hashchange.
+	window.addEventListener("hashchange", () => highlight(location.hash));
+
+	// Clicking the citation already in the address bar fires no hashchange,
+	// so replay the highlight for it here.
+	document.addEventListener("click", (event) => {
+		const link = event.target instanceof Element ? event.target.closest('a[href^="#ref-"]') : null;
+		if (link instanceof HTMLAnchorElement && link.hash === location.hash) highlight(link.hash);
+	});
+
+	document.addEventListener("animationend", (event) => {
+		if (event.animationName === "ref-highlight" && event.target instanceof Element) {
+			event.target.classList.remove(CLASS);
+		}
+	});
+
+	// A page opened at a #ref-… address.
+	highlight(location.hash);
+</script>

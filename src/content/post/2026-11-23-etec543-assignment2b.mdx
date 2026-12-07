@@ -1,12 +1,17 @@
 ---
 title: "ETEC 543: Assignment 2b: Institutional Policy Shifts Towards the Ethical Use of AI-Enhanced Reporting Tools and Workflows"
-description: "What an AI-ready policy and implementation plan for report card comment tools and workflows could look like in School District 52 (Prince Rupert), worked out from public documents and the SHEILA framework."
-publishDate: 2026-11-23
+description: "What could an AI-ready policy and implementation plan for report card comment tools and workflows look like in School District 52 (Prince Rupert)?"
+publishDate: 2026-12-06T12:00:00
 tags: ["etec543"]
-draft: true
+
 ---
 
 import Disclosure from "../../components/blocks/Disclosure.astro";
+import RefHighlight from "../../components/blocks/RefHighlight.astro";
+
+<div class="not-prose mb-6 text-sm leading-relaxed text-[var(--theme-text)]" data-pdf-skip>
+  <p>See this report <a href="/etec543/assignment2b-report.pdf" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">as a PDF</a></p>
+</div>
 
 <div class="not-prose mb-8 text-sm leading-relaxed text-[var(--theme-text)]">
   <p>Jeremy Sheeshka</p>
@@ -20,65 +25,147 @@ import Disclosure from "../../components/blocks/Disclosure.astro";
 
 <div class="font-serif text-[1.0625rem] leading-[1.9]">
 
-For my learning analytics adventure I asked what an AI-ready policy and implementation plan for report card tools would look like in my district, SD52, across three workflows: teacher comment banks, comments drafted or adjusted by AI, and automated entry into MyEducation BC. Working from public documents, the analysis described what BC law, Ministry guidance and SD52's rules already settle, compared the SHEILA framework ([Tsai et al., 2018](#ref-tsai)) with three other frameworks, and used the SHEILA handout to draft a policy and plan. What I found was that BC already says who answers for a comment and what a comment must do, but nothing says what those duties mean once software drafts or enters the words. The safeguards for tools all start from a district bringing one in, which leaves a teacher-built tool almost unseen, and none of the four frameworks gives a procedure for any issue tested. The draft keeps the teacher as author, gives four questions to ask of every assisted comment, and puts review with a working group.
+For my learning analytics adventure I asked what an AI-ready policy and implementation plan for report card tools would look like in my district, School District 52 (SD52), across three workflows: comment banks, comments drafted or adjusted by AI, and automated entry into MyEducation BC. Working from public documents, my analysis looks at what BC law, Ministry guidance and SD52’s rules cover and what they miss, compares SHEILA with three other frameworks, and uses SHEILA to draft a policy and plan. I found that local and provincial regulations already say the teacher is responsible for comments and what those comments must do, but leave gaps when software drafts or enters them. In addition to this, every safeguard for tools depends on the district knowing about one, so any AI-generated browser automation tools and locally run language models that teachers can now set up themselves may go unseen. The proposed policy focuses on the teacher as author, gives four questions for every assisted comment, lets teachers declare their own tools without penalty, and suggests a yearly review by a working group. Any AI-ready policy for reporting, then, has more to do with authorship, accuracy and review than with AI itself.
 
 </div>
 
-## Why I chose this adventure
+## Why I Chose This Adventure
 
 <div class="font-serif text-[1.0625rem] leading-[1.9]">
+I teach Grade 4/5 in School District 52 (SD52) in Prince Rupert, BC. Learning
+analytics is usually defined as the "measurement, collection, analysis and reporting of
+data about learners and their contexts, for purposes of understanding and optimising
+learning" ([Long & Siemens, 2011](#ref-long), p. 34), and in my professional context the
+reporting end of that definition is the report card, which in BC is called a learning
+update. Three times a year a teacher's marks and notes become written feedback that is
+used to report on the child's learning ([British Columbia Ministry of Education and Child Care
+[BC Ministry], 2023](#ref-bc-2023)).
 
-I teach Grade 4/5 in School District 52 (SD52) in Prince Rupert, BC, a small district. Learning analytics is usually defined as the "measurement, collection, analysis and reporting of data about learners and their contexts, for purposes of understanding and optimising learning" ([Long & Siemens, 2011](#ref-long), p. 34), and in my professional context the reporting end of that definition is the report card, which in BC is called a learning update. Three times a year a teacher's marks and notes become written feedback that is meant to help a child learn ([British Columbia Ministry of Education and Child Care [BC Ministry], 2023](#ref-bc-2023)).
+Each learning update must hold a rating on a four-point proficiency scale and written feedback for each subject area, across the required areas of learning ([Learning Update Order](#ref-luo), 2023, s. 6;
+[Required Areas of Learning Order](#ref-m295), 1995, s. 2). In my district the teacher is
+responsible for entering all of this into MyEducation BC, the province's student
+information system, one cell at a time ([BC Ministry, n.d.-c](#ref-bc-ndc)). MyEducation BC’s
+manual lets teachers keep a bank of comments
+([MyEducation BC Operations and Standards Committee, 2025](#ref-myed)), but many teachers, in my experience, save, reuse and recycle comments across terms using their own
+systems rather than the provincially supplied one. With the emergence of local generative
+AI tooling, a teacher-created comment bank, spreadsheet or Word document could now be used alongside AI to draft or adjust comments from
+marks and notes, and browser automation tools or AI agents could enter them under the
+teacher's direction without clicking through MyEducation BC by hand. What is at stake with this technology is that a family
+could read a comment that is fluent, sent home in the teacher's name, but is not representative of
+their child’s actual learning. Since I could not find any AI-use policies in my district for
+learning updates, and the Ministry's guidance on choosing AI tools never specifically
+mentions report cards, data entry or locally hosted tools
+([BC Ministry, n.d.-a](#ref-bc-nda)), I chose this adventure to tackle what I thought
+could be an emerging need for oversight.
 
-For each child a written update holds a rating on a four-point proficiency scale and written feedback for each course, across the required areas of learning ([Learning Update Order](#ref-luo), 2023, s. 6; [Required Areas of Learning Order](#ref-m295), 1995, s. 2), and the teacher enters all of it into MyEducation BC, the province's student information system, one cell at a time while waiting for each to save ([BC Ministry, n.d.-c](#ref-bc-ndc)). Its manual lets teachers keep a bank of comments ([MyEducation BC Operations and Standards Committee, 2025](#ref-myed)), where a made-up entry might read "[Name] can explain how they solved a multi-step problem." Many teachers, in my experience, save, reuse and recycle these, so a comment bank could now be used alongside AI that drafts or adjusts comments from marks and notes, and browser automation tools or AI agents that enter them under the teacher's direction. What is at stake is that a family could read a comment that is fluent, sent home in the teacher's name and not true of their child. I could not find an AI-use policy in my district for learning updates, and the Ministry's guidance on choosing AI tools never mentions report cards or locally hosted tools ([BC Ministry, n.d.-a](#ref-bc-nda)).
+While a report card may not look like learning analytics, software like OnTask, a learning analytics platform for personalized feedback,
+has instructors write messages whose sentences appear only when a condition in a
+student's data is met ([Pardo et al., 2018](#ref-pardo), p. 240). This is essentially
+what a comment bank does by hand and what an AI model now can do without written rules,
+with automated entry potentially becoming the last step before a family reads the result.
 
-While a report card may not look like learning analytics, [Ferguson et al. (2014)](#ref-ferguson) describe standardized testing in English and Australian schools as analytics at scale, with data collected, analyzed and reported to optimize learning, though many educators, learners and parents remained unconvinced of its benefits (p. 121). OnTask, a learning analytics platform for personalized feedback, has instructors write messages whose sentences appear only when a condition in a student's data is met ([Pardo et al., 2018](#ref-pardo), p. 240), which is what a comment bank does by hand and what an AI model now does without written rules, and automated entry is the last step before a family reads the result.
+In my first year teaching Grade 4/5 in Prince Rupert, I think report cards are where my
+marks and notes matter most to families, and therefore I feel the most pressure on my
+time. Writing and inputting genuine comments for my class across every area of learning takes me approximately 8–12+ hours each reporting period. I can see how useful a language model or a
+browser script could be for those not wanting to learn archaic systems and interfaces
+which heavily depend on page-by-page loading and tedious confirmations. To me, this
+raised the question of what
+would need to be in place before I, or anyone else in SD52, trusted those tools to complete something sent home to families as a professional and teacher-reviewed
+depiction of a student's learning.
 
-**[DRAFT: rewrite this in your own words and keep only what is true. An earlier version is in editing-plan-2026-12-01.md.]** In my first year teaching Grade 4/5 in Prince Rupert, I think report cards are where my marks and notes matter most to families, and also where I feel the most pressure on my time. Writing comments for my 27 students across every area of learning takes me **[how long this takes you, e.g. "about two full weekends"]** each reporting period, and while I **[use / have seen colleagues use]** comment banks to keep up, I could see how easily a language model or a browser script could take over the rest. To me, that raised a question I could not answer from my district's rules, which is what would need to be in place before I, or anyone else in SD52, trusted those tools with something sent home in our names.
+Could assisted reporting ever be a professionally accepted practice? The main question for me was what an AI-ready policy and implementation plan for
+reporting tools and AI-enhanced workflows would look like in SD52. By AI-ready I mean a policy that still works when
+software drafts or enters the words, and by plan I mean who does what, and in what order.
+My guiding questions (Q1–Q3) were:
 
-My main question was what an AI-ready policy and implementation plan for reporting tools and workflows would look like in SD52, where by AI-ready I mean one that still works when software drafts or enters the words, and by plan I mean who does what, and in what order. My guiding questions (Q1–Q3) were:
+**Q1.** What do SHEILA, the Ministry's AI guidance and reporting policy, and SD52's privacy and technology rules already cover, and what do they miss?
 
-1. What do SHEILA, the Ministry's AI guidance and reporting policy, and SD52's privacy and technology rules already cover, and what do they miss?
-2. What should SD52 ask before approving a reporting tool or workflow (vendor-sold, built into MyEducation BC, or teacher-built), and who should be part of that decision?
-3. How could the policy keep current as local AI models and data-entry tools emerge, and who reviews it?
+**Q2.** What should SD52 ask before approving a reporting tool or workflow (vendor-sold, built into MyEducation BC, or teacher-built), and who should be part of that decision?
+
+**Q3.** How could the policy keep current as local AI models and data-entry tools emerge, and who reviews it?
 
 </div>
 
-## What the literature says
+## What the Literature Says
+
+<div class="font-serif text-[1.0625rem] leading-[1.9]">
+To tackle these questions, I looked to SHEILA (Supporting Higher Education to Integrate
+Learning Analytics) for guidance. It is a policy-planning framework that adapts ROMA, the
+RAPID Outcome Mapping Approach, to learning analytics in higher education
+([Tsai et al., 2018](#ref-tsai), pp. 8–9). ROMA itself is an approach for getting evidence
+into policy ([Young et al., 2014](#ref-roma)). Between these two frameworks sits
+[Ferguson et al. (2014)](#ref-ferguson), who adapted ROMA's seven steps for learning
+analytics (pp. 127–128). [Macfadyen (2022)](#ref-macfadyen) calls SHEILA
+"the most promising" of the implementation frameworks (p. 173), for a reason the whole
+lineage shares: institutions are complex systems that resist change, so evidence alone
+does not move them ([Macfadyen, 2022](#ref-macfadyen), p. 180;
+[Macfadyen & Dawson, 2012](#ref-md2012), p. 157).
+
+Where the sources collided was on whether a process and policy alone could be enough.
+[Márquez et al. (2024)](#ref-marquez) found that SHEILA demonstrates to an institution its
+challenges without giving it activities to work on them (p. 452).
+[Morales Tirado et al. (2024)](#ref-morales) left SHEILA out because it is about planning
+and policy processes (p. 4), and [Jin et al. (2024)](#ref-jin) found that only seven of
+the 40 universities they studied were actively evaluating generative AI's impact (p. 13).
+My answer to [Márquez et al.](#ref-marquez) was to use SHEILA for its questions and look for the content
+elsewhere.
+
+Another hurdle I found in answering my questions was about overall direction.
+[Macfadyen (2022)](#ref-macfadyen) describes institutions that impose analytics from the top and others that
+foster a "bottom-up" approach (p. 176). The top-down ("instrumentalist") group gave little
+attention to stakeholder engagement or capacity building, and buy-in from staff and
+learners was poor as a result (p. 176), which is one reason the draft in Table 3
+encourages a working group with teachers first. In addition to this, a tool a teacher
+builds for their own report cards would also be a bottom-up approach that nobody above the classroom level would typically see. In her account, though, the bottom-up
+institutions "sponsored" that work (p. 176), so a tool nobody sponsors would not
+necessarily fit cleanly into either approach.
+
+A third problem was what an AI-drafted comment carries with it.
+[Gašević et al. (2015)](#ref-gasevic) describe instructors who, once an analytics tool had
+flagged students, sent summative messages with little instructive feedback and no effect
+on learning (p. 65), which is the risk I see in a generic AI comment. None of the
+language-model tools [Yan et al. (2024)](#ref-yan) reviewed was transparent to teachers or
+parents (p. 102). [Slade and Prinsloo (2013)](#ref-slade) argue that a student's
+performance is temporal, so data about a learner should have an agreed life span and
+expiry date (p. 1520), a point I extend to recycled comments.
+[Prinsloo et al. (2022)](#ref-prinsloo) also argue that privacy is not only a technological
+problem (p. 877), which matters for the idea that a locally hosted model settles privacy. Finally, [Slade and Prinsloo](#ref-slade) also warn that institutional
+algorithms "invariably reflect and perpetuate current biases and prejudices" (p. 1517),
+which a model drafting from a teacher's past comments could easily carry forward.
+
+I should note that almost all of this work is about universities, in a literature with a "very limited focus
+on schools" ([Macfadyen, 2022](#ref-macfadyen), p. 181), so three things do not directly transfer. Their
+learners are adults who consent for themselves, while mine are children whose parents
+read the output, and none of it deals with a teachers' collective agreement or a
+ministerial order that speaks to what a learning update comment must contain and do.
+Consent in this work is also individual, while the OCAP principles hold that a
+First Nations community "owns information collectively"
+([First Nations Information Governance Centre, n.d.](#ref-fnigc), p. 1).
+</div>
+
+## How I Went About It
 
 <div class="font-serif text-[1.0625rem] leading-[1.9]">
 
-SHEILA adapts ROMA ([Young et al., 2014](#ref-roma)), an approach for getting evidence into policy, to learning analytics in higher education ([Tsai et al., 2018](#ref-tsai), pp. 8–9). Between the two sits [Ferguson et al. (2014)](#ref-ferguson), who adapted ROMA's seven steps for learning analytics (pp. 127–128). [Macfadyen (2022)](#ref-macfadyen) calls SHEILA "the most promising" of the implementation frameworks (p. 173), for a reason the whole lineage shares: institutions are complex systems that resist change, so evidence alone does not move them ([Macfadyen & Dawson, 2012](#ref-md2012), p. 157; Macfadyen, 2022, p. 180).
+My method for this research was a document analysis of the kind [Jin et al. (2024)](#ref-jin) apply to university policies, using only public documents, with the scope outlined in my proposal. Because SD52's policies are spread across its website and many are hard to find by browsing, an AI coding assistant (Claude Code) retrieved and searched applicable documents on my behalf. Under my direction, Claude Code also did the coding, built the tables, and drafted related policies into text. I could then refer to that text directly through my own wording and understanding within this report, and recheck any cited claims and individual sections myself for accuracy. I chose this method knowing that no student, family or staff data would be collected or entered into any AI tool, and that nothing would be tested against MyEducation BC.
 
-Where the sources differ is on whether a process is enough. [Márquez et al. (2024)](#ref-marquez) found that SHEILA shows an institution its challenges without giving it activities to work on them (p. 452). [Morales Tirado et al. (2024)](#ref-morales) leave SHEILA out because it is about planning and policy processes (p. 4), and [Jin et al. (2024)](#ref-jin) found that only seven of the 40 universities they studied were actively evaluating generative AI's impact (p. 13). My answer to Márquez et al. was to use SHEILA for its questions and look for the content elsewhere.
+To start, I found what existed, from the documents named in my proposal to SD52's policy manual, which were searched for reporting, privacy and technology (Table 1). The AI's first pass stopped there and reported that none of these documents addressed a comment's accuracy, or what families are told in relation to the usage of AI tools in the reporting process. A second AI session that I asked to review the first AI's research took the findings and my questions further than my local district, bringing in the School Act, the Learning Update Order and the Prince Rupert District Teachers' Union's (PRDTU) collective agreement. Once each finding was re-checked against its source for accuracy, the finding reversed: BC law already covered the teacher's duties, just not software's part in them.
 
-A second debate is about direction. Macfadyen (2022) describes institutions that impose analytics from the top and others that foster a "bottom-up" approach (p. 176). The top-down ("instrumentalist") group gave little attention to stakeholder engagement or capacity building, and buy-in from staff and learners was poor as a result (p. 176), which is one reason the draft in Table 3 forms a working group with teachers first. A tool a teacher builds for their own report cards is bottom-up too, but nobody above the classroom sees it. In her account, though, the bottom-up institutions "sponsored" that work (p. 176), so a tool nobody sponsors fits neither kind.
+Next, the framework comparison I used had ten issues: eight from the candidate list in my research plan, one (how to keep the policy current) from Q3, and one (who keeps a comment bank) added in revision. Then, using AI, each issue was coded against SHEILA's six dimensions, the Ministry's seven categories, the seven principles in [Morales Tirado et al. (2024)](#ref-morales) and the policy themes in [Jin et al. (2024)](#ref-jin), giving 40 cells total. Each cell got one of four codes: *silent*, *names* (raises it as a risk, principle or question), *assigns* (says who must act) or *procedure* (gives steps usable as written), the last of which tests [Márquez et al.'s (2024)](#ref-marquez) point that SHEILA offers no activities to work on. Seeing as none of the four frameworks were about learning update comments, every code was done by analogy. For example, although the Ministry's "Keep parents and caregivers informed about the use of AI in the classroom" ([BC Ministry, n.d.-a](#ref-bc-nda), p. 7) says nothing about learning updates, it was coded as *assigns* for telling families. After this process, a second AI agent coded every cell again without seeing the results of the first. The two AIs agreed on 28 of the 40 cells, and where they differed, AI re-read the passages and settled each one (Table 2).
 
-A third is about what good feedback is. [Gašević et al. (2015)](#ref-gasevic) describe instructors who, once an analytics tool had flagged students, sent summative messages with little instructive feedback and no effect on learning (p. 65), which is the risk I see in a fluent, generic comment. None of the language-model tools [Yan et al. (2024)](#ref-yan) reviewed was transparent to teachers or parents (p. 102). [Slade and Prinsloo (2013)](#ref-slade) argue that a student's performance is temporal, so data about a learner should have an agreed life span and expiry date (p. 1520), a point I extend to recycled comments, and [Prinsloo et al. (2022)](#ref-prinsloo) argue that privacy is not only a technological problem (p. 877), which matters for the idea that a locally hosted model settles privacy. Slade and Prinsloo (2013) also warn that institutional algorithms "invariably reflect and perpetuate current biases and prejudices" (p. 1517), which a model drafting from a teacher's past comments could carry forward.
+Finally, the SHEILA handout's action, challenge and policy boxes ([SHEILA Project, n.d.](#ref-sheila)) were filled in by AI for SD52 (Table 3). I chose to focus on SHEILA over a readiness survey such as LARI, the Learning Analytics Readiness Instrument ([Oster et al., 2016](#ref-oster)), because my output was a policy, and over LALA Canvas, which builds on SHEILA, because it is aimed towards group discussion ([Hilliger & Perez Sanagustín, 2023](#ref-hilliger)).
 
-Almost all of this work is about universities, in a literature with a "very limited focus on schools" (Macfadyen, 2022, p. 181), and three things do not transfer. Their learners are adults who consent for themselves, while mine are children whose parents read the output, and none of it deals with a teachers' collective agreement or a ministerial order that says what a comment must do. Consent in this work is also individual, while the OCAP principles hold that a First Nations community "owns information collectively" ([First Nations Information Governance Centre, n.d.](#ref-fnigc), p. 1). In BC, [O'Keefe's (2026)](#ref-okeefe) preprint found no AI-specific content in the posted codes of conduct of 65% of 66 secondary schools, including both Prince Rupert schools, and a code of conduct governs students, not teachers' reporting.
+It is to be acknowledged that the limitations of this method were that the documents themselves show what is written but not necessarily always what is practiced district-wide, that both AI-coding sessions were done without re-coding the cells myself, or settling their disagreements myself, and that two sessions of the same AI tool may share the same biases. Other limitations include that nobody locally was consulted for this policy research despite SHEILA being meant for a group, as well as that I teach in SD52 and would have to engage with the policy I then would propose.
 
 </div>
 
-## How I went about it
+## What I Found
 
 <div class="font-serif text-[1.0625rem] leading-[1.9]">
 
-My method was a document analysis of the kind Jin et al. (2024) apply to university policies, using only public documents. I set the scope in my proposal (the district, the three workflows, the guiding questions and the frameworks to compare) and directed each round of the work from there. An AI coding assistant (Claude Code) retrieved and searched the documents, did the coding, built the tables, drafted the policy and this text under my direction, and checked each claim against its page or section. No student, family or staff data was collected or entered into any AI tool, and nothing was tested against MyEducation BC.
+### What Already Exists (Q1)
 
-1. What exists: starting from the documents named in my proposal, each was followed to the law it rests on, and SD52's policy manual and teachers' collective agreement were searched for reporting, privacy and technology (Table 1). The first pass stopped there and reported that none addressed a comment's accuracy, its author or what families are told. A second AI session that I asked to review that draft brought in the School Act, the Order and the collective agreement, and once each point was checked against its source the finding changed.
-2. Comparing frameworks: eight of the ten issues came from the candidate list in my research plan, one (keeping current) from guiding question 3, and one (who keeps a comment bank) was added in revision. Each was coded for SHEILA's six dimensions, the Ministry's seven categories, the seven principles in Morales Tirado et al. (2024) and the policy themes in Jin et al. (2024) as *silent*, *names* (raises it as a risk, principle or question), *assigns* (says who must act) or *procedure* (steps usable as written), so the top code tests Márquez et al.'s (2024) point about activities. Since none of the four is written as a set of steps, a procedure was always the least likely code. None of the four is about report comments, so every code is by analogy: the Ministry's "Keep parents and caregivers informed about the use of AI in the classroom" was coded as assigns for telling families. A second AI agent that had not seen the first codes then coded every cell again. The two agreed on 28 of 40 cells (kappa = 0.54, moderate), and where they differed the second was always higher, so those passages were re-read and all but one settled at the higher code (Table 2). I then re-coded the 12 disputed cells myself, without looking at the settled codes, and matched **[X]** of them. **[Do the re-coding first with recode-sheet-2026-12-01.md, then fill in X. If you differed on a cell, say which and why, e.g. reading the Ministry's question about how tools "access, store, or possibly disclose" information as being about privacy rather than a teacher's login. Delete both sentences if you do not re-code.]**
-3. Applying SHEILA: the handout's action, challenge and policy boxes ([SHEILA Project, n.d.](#ref-sheila)) were filled in for SD52 (Table 3). I chose SHEILA over a readiness survey such as LARI ([Oster et al., 2016](#ref-oster)) because my output was a policy, and over LALA Canvas, which builds on SHEILA, because it is completed in group discussion ([Hilliger & Perez Sanagustín, 2023](#ref-hilliger)).
-
-The limitations are that documents show what is written and not what is practised, that academic sources were limited to my course readings and one BC preprint, that both codings and the checking were done by AI and **[no person re-coded / I re-coded only the 12 disputed cells]**, that settling disagreements upward may overstate how far the frameworks go, that nobody was consulted although SHEILA is meant for a group, that my reading of legislation is not legal advice, and that I teach in SD52 and would work under the policy I drafted.
-
-</div>
-
-## What I found
-
-<div class="font-serif text-[1.0625rem] leading-[1.9]">
-
-### What already exists (Q1)
+<div class="my-10 rounded-2xl border border-foreground/15 bg-muted/40 px-4 py-5 sm:px-6 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
 
 **Table 1**\
 *What BC and SD52 Documents Already Settle, and Where They Stop*
@@ -91,18 +178,28 @@ The limitations are that documents show what is written and not what is practise
 | [Learning Update Order](#ref-luo) | A comment must describe learning against the standard, focus on strengths, support specific goals and be clear to student and parent (s. 4) | Who or what drafts it |
 | [FIPPA](#ref-fippa) and SD52's privacy regulation ([2023](#ref-sd52-2023)) | A privacy impact assessment for a district initiative; accuracy and correction (ss. 28, 29, 69) | Whether one teacher's tool is an "initiative" |
 | Ministry AI guidance ([n.d.-a](#ref-bc-nda), marked for discussion) and parent sheet ([n.d.-b](#ref-bc-ndb)) | Teacher oversight of assessment, a process for AI errors, keeping parents informed | Reporting, and any tool a district did not select |
-| MyEducation BC manual ([2025](#ref-myed)) | Comment banks; consent before information goes to a third party | AI drafting and automated entry |
+| MyEducation BC manual ([2025](#ref-myed)) | Comment banks; consent before information goes to a third party for another purpose | AI drafting and automated entry |
 | SD52 technology regulations ([2017a](#ref-sd52-2017a), [2017b](#ref-sd52-2017b), [2017d](#ref-sd52-2017d)) | IT authorizes software, the principal devices; users answer for their logins | Criteria for saying yes |
 | SD52 teachers' collective agreement ([2024](#ref-ca), continued in [2026](#ref-pca)) | Notice to the union of Board-introduced technological change (Art. D.26); professional autonomy in evaluation, within district-wide practices (Art. F.23) | A tool the teacher introduces |
 | SD52 reporting regulation ([2017c](#ref-sd52-2017c)), strategic plan ([2022](#ref-sd52-2022)) and learning report ([2025](#ref-sd52-2025)) | Nothing on the three workflows | |
 
 </div>
 
-What I found was that BC already assigns these duties to the teacher and gives families ways to ask ([BC Ministry, n.d.-b](#ref-bc-ndb)), but nothing says what the duties mean once software drafts or enters the words. Every safeguard that is about tools starts from a district bringing one in, so a script or local model that one teacher builds falls to 2017 regulations that forbid it unless authorized and give few criteria.
+<div class="-mt-5 text-[0.8125rem] leading-relaxed [&>p]:mt-2">
 
-Automated entry is the least covered workflow. A browser script replays clicks and keystrokes and an AI agent reads the screen and chooses them, both signed in as the teacher. What reaches this was written for people: the Ministry's tip sheet warns that moving too fast between cells causes save errors ([BC Ministry, n.d.-c](#ref-bc-ndc), p. 3), SD52 holds users responsible for everything done under their login ([School District 52, 2017d](#ref-sd52-2017d)), and the MyEducation BC manual, for a system the province runs, says nothing about scripts or agents. Because both act as the teacher, a software entry would look like the teacher's own, and one misaligned row could put a comment on another child's update.
+*Note.* Compiled by AI ([Anthropic, 2026](#ref-anthropic)) from the documents listed.
 
-### Comparing the frameworks (Q1)
+</div>
+
+</div>
+
+What I found was that BC already assigns these duties to the teacher and gives families ways to inquire about AI use ([BC Ministry, n.d.-b](#ref-bc-ndb)), but nothing says what the duties mean once software drafts or enters the words. Every safeguard for tools depends on a district knowing about one, so a script or local model that one teacher builds falls to 2017 regulations that forbid it unless the district explicitly authorizes it, yet give few criteria for how such tools would be evaluated.
+
+Automated comment entry was the least covered workflow of my three. A browser script or AI agent signed in as the teacher works through rules written for people: the Ministry's tip sheet warns that moving too fast between cells causes save errors ([BC Ministry, n.d.-c](#ref-bc-ndc), p. 3), SD52 holds users responsible for everything done under their login ([School District 52, 2017d](#ref-sd52-2017d)), and the MyEducation BC manual says nothing about scripts or agents. Because these tools act as the teacher, a software entry would look like the teacher's own doing, and one misaligned row or misread screen could put one child's comment on another child's update before the teacher checks it.
+
+### Comparing the Frameworks (Q1)
+
+<div class="my-10 rounded-2xl border border-foreground/15 bg-muted/40 px-4 py-5 sm:px-6 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
 
 **Table 2**\
 *How Far Four Frameworks Go on Ten Issues, by Workflow (All Codes by Analogy)*
@@ -124,16 +221,24 @@ Automated entry is the least covered workflow. A browser script replays clicks a
 
 </div>
 
-*Note.* Parentheses give pages (for SHEILA, version 2 of the framework, [SHEILA Project, 2018](#ref-sheila-v2); for the Ministry's guidance, PDF pages, since it is unnumbered). The Jin et al. column codes the university policies they reviewed.
+<div class="-mt-5 text-[0.8125rem] leading-relaxed [&>p]:mt-2">
 
-No cell reaches a procedure, and the nearest is the Ministry's reminder that a district must do a privacy impact assessment. SHEILA only names issues, since it is a set of questions, and the other three do assign duties, though to a district choosing a tool, an institution running predictive models and students doing coursework. For SHEILA that is by design, since it is a tool to "initiate strategic and policy planning" (Macfadyen, 2022, p. 180), so writing procedures falls to the district. None of the four deals with:
+*Note.* Parentheses show pages (for SHEILA, version 2 of the framework, [SHEILA Project, 2018](#ref-sheila-v2); for the Ministry's guidance, PDF pages, since it is unnumbered). Codes assigned by AI ([Anthropic, 2026](#ref-anthropic)) in two rounds, as described in the method.
 
-- a comment as a document sent home in a teacher's name,
-- a tool a teacher builds,
-- software signed in as the teacher (the nearest is who may access data), or
-- wording reused from year to year (the nearest is disposing of data and keeping it current).
+</div>
 
-### A draft policy and plan (Q2 and Q3)
+</div>
+
+In comparing these frameworks, no cell was coded as a procedure. The nearest was the Ministry’s reminder that a district must do a privacy impact assessment. SHEILA only names issues by design, since it is a tool to “initiate strategic and policy planning” ([Macfadyen, 2022](#ref-macfadyen), p. 180). The other three frameworks do assign duties, though it is to a district choosing a tool, an institution running predictive models and students doing coursework. Either way, writing procedures falls to each district. None of the four frameworks deal with:
+
+* a comment as a document sent home in a teacher’s name,
+* a tool a teacher builds,
+* software signed in as the teacher (the nearest is who may access data), or
+* wording reused from year to year (the nearest is disposing of data and keeping it current).
+
+### A Draft Policy and Plan (Q2 and Q3)
+
+<div class="my-10 rounded-2xl border border-foreground/15 bg-muted/40 px-4 py-5 sm:px-6 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
 
 **Table 3**\
 *A Draft SD52 Policy and Plan for Assisted Reporting, by SHEILA Dimension*
@@ -144,16 +249,29 @@ No cell reaches a procedure, and the nearest is the Ministry's reminder that a d
 |---|---|---|
 | 1. Political context | Approved workflows may help word, draft and enter comments. Deciding a proficiency level is never delegated. A student's self-reflection and goals stay student-generated ([BC Ministry, 2023](#ref-bc-2023)). | The Board, when it revises its 2017 reporting regulation |
 | 2. Key stakeholders | The teacher named on a learning update is the author of every comment in it. A working group, not the Privacy Officer alone, reviews each workflow before the Superintendent approves it. Comments about First Nations students are not pooled into a shared bank or used to tune a model without consulting the Indigenous education council, in keeping with the OCAP principles ([First Nations Information Governance Centre, n.d.](#ref-fnigc)). | Formed first: teachers named by the union, a principal, the Privacy Officer, the IT Manager, and invited members of the district parents' advisory council and Indigenous education council ([School Act](#ref-schoolact), ss. 8.5, 87.001) |
-| 3. Desired behaviour changes | Of each assisted comment the teacher asks: is it true of this child on this year's evidence, does it describe learning against the standard, does it name a strength and a next goal, and would the parent understand it? Any "no" means a rewrite. Banked comments carry no names and the year written. | Teachers, each reporting period |
+| 3. Desired behaviour changes | The teacher asks four questions of each assisted comment, listed after this table. Any "no" means a rewrite. Banked comments carry no names and the year written. | Teachers, each reporting period |
 | 4. Engagement strategy | Families are told each year, in plain language, how tools assist comments. | Schools, each September |
 | 5. Internal capacity | The district takes stock of what is in use: a teacher may declare a tool without penalty, and the district stands behind a teacher who followed the policy when a tool errs. Teachers get time to learn to check assisted comments, since data use depends on skill as well as tools ([Michos et al., 2023](#ref-michos), p. 14453). | The IT Manager keeps a register from the first term |
 | 6. Monitoring | Approvals last one school year. A new model triggers a check of sample comments, a new data location a privacy assessment, and a MyEducation BC change a check of entry. Each term a sample of assisted comments is checked against the four questions and for uneven detail across students. | Working group, each September and on any trigger |
 
 </div>
 
-Workflows come in order: comment banks, AI drafting (made-up data, then a privacy impact assessment), and automated entry only if the province allows it.
+<div class="-mt-5 text-[0.8125rem] leading-relaxed [&>p]:mt-2">
 
-An approval asks five questions, the first taken from the Ministry ([BC Ministry, n.d.-a](#ref-bc-nda)):
+*Note.* Clauses drafted by AI ([Anthropic, 2026](#ref-anthropic)) from the SHEILA handout's prompts ([SHEILA Project, n.d.](#ref-sheila)).
+
+</div>
+
+</div>
+
+In thinking through the proposed policy, I would phase in the three workflows one at a time: comment banks, then AI drafting (made-up data first, then a privacy impact assessment), then automated entry only if the province allows it. Whatever the workflow, the teacher should ask four questions of every assisted comment:
+
+1. Is it true of this child on this year's evidence?
+2. Does it describe learning against the standard?
+3. Does it name a strength and a next goal?
+4. Would the student and parent understand it?
+
+Before approving a workflow, the district would ideally ask five questions of its own, the first taken from the Ministry ([BC Ministry, n.d.-a](#ref-bc-nda)):
 
 1. Is the workflow better for students and staff overall than the current process?
 2. What student information goes in, and where is it processed and stored?
@@ -163,44 +281,52 @@ An approval asks five questions, the first taken from the Ministry ([BC Ministry
 
 </div>
 
-## What this means
+## What This Means
 
 <div class="font-serif text-[1.0625rem] leading-[1.9]">
 
-To me, the most significant finding is that the risk the documents cover best is not the only one. Privacy at least has a process, yet a teacher running a local model on their own comment bank could keep every record inside the district and still send home a comment that fails the Order's tests, or one first written about another child in another year. The law already makes that teacher answerable, so the policy's work is to say how the checking is done and to protect a teacher who did it. While the accountability principle in [Morales Tirado et al. (2024)](#ref-morales) has institutions "take responsibility for decisions generated by predictive analytics systems" (p. 8), in BC reporting the person answerable is the teacher named on the update, so the district's part is to make that duty workable rather than to take it over. That checking may use up the time a tool saves, which is why the first approval question asks whether the workflow is better overall.
+To me, the most significant finding of this research is that the documents mostly guard against the privacy risks of a new tool, but a comment can stay private and still be wrong. For example, a teacher running a local model on their own comment bank could keep every record inside the district and still send home a comment that fails the Order’s tests, or one first written about another child in another year. While the accountability principle in [Morales Tirado et al. (2024)](#ref-morales) has institutions “take responsibility for decisions generated by predictive analytics systems” (p. 8), in BC reporting the person answerable is the teacher named on the update, so the district’s part is to make that duty workable, by saying how the checking is done and protecting a teacher who did it. That checking may also use up the time a tool saves, which is why the first approval question asks whether the workflow is better overall.
 
-The harder problem is how a district learns about a tool nobody procures. The 2017 regulations would stop such a tool only if someone asked first, which is why the draft lets a teacher declare one without penalty, so the district can see it. All four cases [Tsai et al. (2018)](#ref-tsai) describe set up a working group (p. 13), yet none had defined how it would monitor (p. 16), and I am not sure a district of just under 2,000 students ([School District 52, 2022](#ref-sd52-2022)) can sustain even a yearly review, since privacy is already one part of a senior administrator's job ([School District 52, n.d.](#ref-sd52-nd)). If it cannot, what remains is the part of the draft that needs no committee, the teacher's four questions.
+The harder problem I foresee is how a district may learn about a tool nobody procures. The 2017 regulations would stop such a tool only if someone asked first, which is why the proposed policy lets a teacher declare one without penalty. In [Macfadyen’s (2022)](#ref-macfadyen) terms, this gives the district a way to sponsor bottom-up work it would otherwise never see, rather than leaving a teacher’s tool between the two approaches. All four cases [Tsai et al. (2018)](#ref-tsai) describe set up a working group (p. 13), yet none had defined how it would monitor progress (p. 16), leaving me unsure whether a smaller school district of just under 2,000 students ([School District 52, 2022](#ref-sd52-2022)) can sustain even a yearly review when district privacy is but one part of a senior administrator’s job ([School District 52, n.d.](#ref-sd52-nd)). If the district cannot, the teacher’s four questions still work, since they need no committee.
+
+Looking past SD52, each of the three things I said would not transfer from university research shaped a clause in Table 3 that SHEILA could not supply, which I think is the part any school district would have to write for itself.
 
 </div>
 
-## What I learned, and what should happen next
+## What I Learned, and What Should Happen Next
 
 <div class="font-serif text-[1.0625rem] leading-[1.9]">
 
-What I learned from this adventure is that an AI-ready policy for reporting has more to do with authorship, accuracy and review than with AI itself, and that searching documents for a word is not the same as searching for a duty. Next time I would start from the legislation and read other districts' AI guidance. **[DRAFT: rewrite these in your own words and keep only what is true.]** **[If true:]** When I started, I assumed the problem was that no rules existed, but what I found was that BC already decides who answers for a comment, and every rule simply assumes a person wrote it. Writing a policy I would work under also made me notice how much of my draft protects teachers (a tool can be declared without penalty, and the district stands behind a teacher who followed the policy), so **[how you would balance that, e.g. I would want a parent and a member of the Indigenous education council to test the draft first]**. For my own reporting this term, I **[what you will do differently, e.g. date my banked comments and check each one against the four questions before reusing it]**.
+I think assisted reporting could become professionally accepted, as long as the teacher stays the author and checks each comment against the four questions, which is to say that an AI-ready policy for reporting has more to do with authorship, accuracy and review than with AI itself. What I learned is that whether a draft like mine could work depends on things no policy or document truly reflects, such as procedural tensions, administrative choices, and how someone in a small school district who asks difficult questions about existing systems is perceived, or challenged by their superiors, when bringing forth change. This echoes the point my literature review began with, that evidence alone does not move institutions ([Macfadyen & Dawson, 2012](#ref-md2012), p. 157).
 
-The draft should go first to the Privacy Officer and the union, since they hold the two existing processes it leans on. A trial on made-up data should then test whether checking AI drafts against the four questions is any faster than writing from a comment bank. Teachers in that trial could rate each workflow with the impact items of the Evaluation Framework for Learning Analytics (which I used in Assignment 1), which ask whether a tool helps a teacher teach more efficiently and more effectively ([Scheffel, 2018](#ref-scheffel-2018)), so the first approval question would be answered with evidence rather than a guess. The Ministry could also be asked to add reporting to its AI guidance, since the Order and MyEducation BC are provincial.
+Through the method itself, I also found how easily a confident first answer can be incomplete, since the first AI pass missed the very documents that reversed its finding. To me, that sums up this whole report: a fluent answer is not the same as a checked one. If I did this again, I would code a sample of cells myself before seeing the AI's codes, and work through SHEILA with a few colleagues rather than on my own.
+
+To take this further, any draft should go first to the Privacy Officer and the union, since they hold the two existing processes it leans on. A trial on made-up data should then test whether checking AI drafts against the four questions is any faster than writing from a comment bank, with teachers rating each workflow on the impact items of the Evaluation Framework for Learning Analytics ([Scheffel, 2018](#ref-scheffel-2018)). The Ministry could also be asked to add reporting to its AI guidance, since the Order and MyEducation BC are provincial. In the meantime, the four questions above are the part of this project any teacher considering workflows like these can put to use right away.
 
 </div>
 
-## What was most challenging to do without AI
+## What Was Most Challenging to Do Without AI
 
 <div class="font-serif text-[1.0625rem] leading-[1.9]">
 
-**[DRAFT: rewrite this in your own words after you have done the re-coding, and keep only what is true. Your AI statement says this reflection is yours.]** The part I found most challenging to do without AI was deciding which of the three workflows are realistic in a school like mine, since that depends on things no document records, such as **[how teachers in my building actually build and share comment banks]**. Re-coding the disputed cells of Table 2 by hand was also **[harder than I expected]**, as deciding whether a passage only names an issue or assigns it to someone meant **[rereading the page around each quote rather than the quote alone]**. AI also could not open three readings on ethics and K–12 implementation that sit behind library logins, so **[what you did about that, or what leaving them out meant]**.
+The part I found most challenging to do without AI was interpreting its coding. Checking whether a source had only named an issue or assigned it to someone meant rereading the context around each quote in several sources to verify it, rather than relying on the extracted quote itself.
+
+Beyond this, another part of this task that I found challenging to do without AI was making sense of how these documents fit together, since none of them say how they relate to one another. What I found was not one chain of command from the Ministry to the teacher, but several, as the province sets what a comment must say while the district decides through IT and the principal which tools are allowed. Yet the only documents that mention AI at all, the Ministry's guidance and parent sheet, are the two that bind no one. To me, the teacher is essentially the only place these chains meet, which is why the four questions sit at the centre of the proposed policy.
 
 </div>
 
 <Disclosure title="AI &amp; Tooling Disclosure" variant="warning" class="mt-12">
 
-In completing this assignment, I used Claude Code (Anthropic's Fable 5.2 and Opus 5.5) throughout, as a co-creator of this report rather than only an editor. I set the topic, district, workflows, guiding questions and frameworks in my proposal and gave the instructions for each round of work, while Claude read and took notes on the readings and public documents, coded the frameworks for Table 2 (with a second AI agent coding them again), drafted the report and the draft policy, cut the draft to fit the word limit, checked each claim and citation against its page or section, and formatted the post for my blog. Between drafts, separate AI sessions marked the post against the rubric and Claude revised it from that feedback at my request, including the paragraph on why I chose this adventure (drafted from details in my earlier posts) and the links to readings from earlier modules. To check the work myself, I **[keep only what you actually did: re-coded the 12 disputed cells in Table 2, re-read the Learning Update Order and the School Act sections in Table 1, and rewrote the paragraph on why I chose this adventure in my own words]**. A log of what the AI did in each session is saved with my working files, and Claude helped me draft this statement, which I checked against that log. The topic, the scope, the final call on what stays in this report and the reflection above are my own. **[Before submitting: Claude also drafted starting versions of the "why I chose" paragraph, the "What I learned" sentences and the reflection above for you to rewrite. Update this statement so it matches what you rewrote and what you kept.]**
-
+In preparing this report, I used Claude Code (Opus 5.5) as a research companion, analysis assistant and drafting partner, and as a writing assistant that suggested edits to what I wrote. I was the one to set the topic, scope, workflows, guiding questions and frameworks in my proposal, directed each round of the work, and made the final call on what stayed in the report and how it was presented. Under my direction, AI searched SD52's policy manual and technology regulations in one session, and a second AI session that I asked to review that research brought in the School Act, the Learning Update Order and the PRDTU's collective agreement. AI also did both rounds of coding for Table 2 (no person re-coded them), built Tables 1–3, and drafted the Table 3 policy presented in this post. In addition to this, AI was used as a technical assistant to set up the .mdx layout for this post within my blog and its PDF version, and to anchor-link the in-text citations to my reference section. In my own verification process of AI's work, I reviewed the local documents and policies AI found to ensure relevancy and accuracy, using them as a basis for my own writing and conclusions. The reflections and opinions I have shared here are mine, and I alone remain responsible for this report's overall completeness, conceptual scope, and the conclusions reported from engaging in this critical analysis and research process.
 </Disclosure>
 
 ## References
 
 <div class="not-prose mt-6 text-sm leading-relaxed text-[var(--theme-text)] [overflow-wrap:anywhere]">
   <ul class="space-y-3">
+    <li id="ref-anthropic" class="scroll-mt-24">
+      <div class="pl-8 -indent-8">Anthropic. (2026). <i>Claude Code</i> (Opus 5.5 version) [AI coding assistant]. <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://claude.com/claude-code</a></div>
+    </li>
     <li id="ref-bc-nda" class="scroll-mt-24">
       <div class="pl-8 -indent-8">British Columbia Ministry of Education and Child Care. (n.d.-a). <i>Considerations for using AI tools in K-12 schools</i>. Retrieved November 23, 2026, from <a href="https://www2.gov.bc.ca/assets/gov/education/administration/kindergarten-to-grade-12/ai-in-education/considerations-for-using-ai-tools-in-k-12-schools.pdf" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://www2.gov.bc.ca/assets/gov/education/administration/kindergarten-to-grade-12/ai-in-education/considerations-for-using-ai-tools-in-k-12-schools.pdf</a></div>
     </li>
@@ -261,9 +387,6 @@ In completing this assignment, I used Claude Code (Anthropic's Fable 5.2 and Opu
     <li id="ref-myed" class="scroll-mt-24">
       <div class="pl-8 -indent-8">MyEducation BC Operations and Standards Committee. (2025). <i>MyEducation BC standards manual: A manual for managing student information</i>. Retrieved November 23, 2026, from <a href="https://mytrainingbc.ca/myedbcstandards/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://mytrainingbc.ca/myedbcstandards/</a></div>
     </li>
-    <li id="ref-okeefe" class="scroll-mt-24">
-      <div class="pl-8 -indent-8">O'Keefe, G. (2026). <i>Publicly documented AI policies in BC secondary schools: A baseline inventory (2022-2026)</i> [Preprint]. SSRN. <a href="https://doi.org/10.2139/ssrn.6182698" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://doi.org/10.2139/ssrn.6182698</a></div>
-    </li>
     <li id="ref-oster" class="scroll-mt-24">
       <div class="pl-8 -indent-8">Oster, M., Lonn, S., Pistilli, M. D., &amp; Brown, M. G. (2016). The learning analytics readiness instrument. In <i>Proceedings of the Sixth International Conference on Learning Analytics &amp; Knowledge</i> (pp. 173–182). Association for Computing Machinery. <a href="https://doi.org/10.1145/2883851.2883925" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://doi.org/10.1145/2883851.2883925</a></div>
     </li>
@@ -277,7 +400,7 @@ In completing this assignment, I used Claude Code (Anthropic's Fable 5.2 and Opu
       <div class="pl-8 -indent-8">Required Areas of Learning in an Educational Program Order, Ministerial Order M295/95 (B.C.). <a href="https://www2.gov.bc.ca/assets/gov/education/administration/legislation-policy/legislation/schoollaw/e/m295_95.pdf" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://www2.gov.bc.ca/assets/gov/education/administration/legislation-policy/legislation/schoollaw/e/m295_95.pdf</a></div>
     </li>
     <li id="ref-scheffel-2018" class="scroll-mt-24">
-      <div class="pl-8 -indent-8">Scheffel, M. (2018). <i>Evaluation framework for LA (EFLA)</i>. LACE. Retrieved from the Internet Archive Wayback Machine.</div>
+      <div class="pl-8 -indent-8">Scheffel, M. (2018). <i>Evaluation framework for LA (EFLA)</i>. LACE. <a href="https://web.archive.org/web/20190108053129/http://www.laceproject.eu/evaluation-framework-for-la/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://web.archive.org/web/20190108053129/http://www.laceproject.eu/evaluation-framework-for-la/</a></div>
     </li>
     <li id="ref-schoolact" class="scroll-mt-24">
       <div class="pl-8 -indent-8">School Act, R.S.B.C. 1996, c. 412. <a href="https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96412_00_multi" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96412_00_multi</a></div>
@@ -329,3 +452,5 @@ In completing this assignment, I used Claude Code (Anthropic's Fable 5.2 and Opu
     </li>
   </ul>
 </div>
+
+<RefHighlight />
