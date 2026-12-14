@@ -1,0 +1,254 @@
+---
+import SchoolBus from "./SchoolBus.svg";
+
+// Same five pages as the handout. The field trip starts at the arrival time.
+const questions = [
+  { title: "At the bus stop", start: "2:50", first: "We get there at 2:50.", second: "The bus leaves in 20 minutes.", ask: "When will it leave?" },
+  { title: "The ride to school", start: "8:15", first: "We board the bus at 8:15.", second: "The ride takes 25 minutes.", ask: "When do we arrive?" },
+  { title: "The late bus", start: "3:40", first: "Our bus is due at 3:40.", second: "It arrives at 4:05.", ask: "How late is the bus?" },
+  { title: "A field trip", start: "10:15", first: "We reach the lake at 10:15.", second: "The bus ride took 35 minutes.", ask: "When did we leave?" },
+  { title: "The trip home", start: "11:35", first: "We leave the park at 11:35.", second: "We ride for 40 minutes, then walk for 10 minutes.", ask: "When do we get home?" },
+];
+const dial = Array.from({length: 12}, (_, i) => {
+  const angle = Math.PI * i / 6;
+  return { hour: i || 12, minute: ":" + String(i * 5).padStart(2, "0"), x: Math.sin(angle), y: -Math.cos(angle) };
+});
+---
+
+<figure id="elapsed-time" class="my-8 w-full">
+  <figcaption class="mb-3 text-left text-[1em] leading-snug text-[var(--theme-text)]">
+    <strong class="block">Figure 1</strong>
+    <em class="mt-0.5 block">Elapsed Time</em>
+  </figcaption>
+  <div class="board not-prose">
+    <div class="panel clock" role="group" aria-label="Teaching clock">
+      <svg class="face" viewBox="-244 -244 488 488" role="group" aria-label="Analogue clock">
+        <g aria-hidden="true">
+          <g class="labels">
+            <circle r="243" fill="#eaf0ff" />
+            {dial.map(n => <text x={218*n.x} y={218*n.y} dy=".35em">{n.minute}</text>)}
+          </g>
+          <circle r="190" stroke="#131722" stroke-width="8" fill="white" />
+          {Array.from({length: 60}, (_, i) => (
+            <line y1={i % 5 ? -176 : -182} y2="-164" stroke={i % 5 ? "#9aa4b6" : "#131722"}
+              stroke-width={i % 5 ? 2 : 5} transform={`rotate(${i*6})`} />
+          ))}
+          {dial.map(n => <text x={146*n.x} y={146*n.y} dy=".35em">{n.hour}</text>)}
+        </g>
+        <g class="hand hour" role="slider" tabindex="0" aria-label="Hour hand" aria-valuemin="1" aria-valuemax="12" aria-valuenow="2" transform="rotate(85)">
+          <line class="hit" y1="-98" y2="-8" />
+          <line y1="-88" y2="14" stroke="#131722" stroke-width="14" />
+        </g>
+        <g class="hand minute" role="slider" tabindex="0" aria-label="Minute hand" aria-valuemin="0" aria-valuemax="59" aria-valuenow="50" transform="rotate(300)">
+          <line class="hit" y1="-155" y2="-8" />
+          <line y1="-120" y2="22" stroke="#2b5ce6" stroke-width="9" />
+        </g>
+        <circle r="11" fill="#131722" pointer-events="none" />
+      </svg>
+      <div class="readout" aria-live="polite" aria-atomic="true">
+        <span class="digital">{questions[0]!.start}</span>
+        <span class="words" hidden></span>
+      </div>
+      <div class="controls">
+        <div class="row">
+          <button type="button" data-reset>Reset clock</button>
+          <button type="button" data-random>Random time</button>
+          <button type="button" data-hide>Hide the time</button>
+        </div>
+        <div class="row">
+          <button type="button" data-digital aria-pressed="true">Digital</button>
+          <button type="button" data-words aria-pressed="false">In words</button>
+          <button type="button" data-labels aria-pressed="true">Minute labels</button>
+          <select aria-label="Minute hand moves by">
+            <option value="1">1 minute</option>
+            <option value="5" selected>5 minutes</option>
+            <option value="15">15 minutes</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel handout" role="group" aria-label="Elapsed time questions">
+      <div class="paper" aria-live="polite" aria-atomic="true">
+        {questions.map((q, i) => (
+          <div class="slide" data-start={q.start} hidden={i !== 0}>
+            <div class="title">{q.title}</div>
+            <a href="/etec534/elapsed-time.pdf" class="scene" aria-label="Open all five questions (PDF)" title="Open all five questions (PDF)">
+              <SchoolBus />
+            </a>
+            <div class="problem">
+              {[q.first, q.second].map(line => (
+                <div>{line.split(/(\d+:\d+|\d+ minutes)/).map((part,index) => index%2 ? <b>{part}</b> : part)}</div>
+              ))}
+            </div>
+            <div class="prompt">
+              <b>{q.ask}</b>
+              Show how you know.
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="pager">
+        <button type="button" data-prev aria-label="Previous question" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg> Back
+        </button>
+        <span class="count" aria-live="polite">Page 1 of {questions.length}</span>
+        <button type="button" data-next aria-label="Next question">
+          Next <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">
+    Drag either hand or select it and use the arrow keys. Choose Next to try another question.
+  </p>
+</figure>
+
+<script>
+  import { setupElapsedTime } from "./elapsedTime";
+  document.querySelectorAll<HTMLElement>("#elapsed-time .board").forEach(setupElapsedTime);
+</script>
+
+<style>
+  #elapsed-time { container: lesson / inline-size; scroll-margin-top: 5rem; }
+  .board {
+    --ink: #131722;
+    --blue: #2b5ce6;
+    --edge: #d2d7df;
+    color-scheme: light;
+    color: var(--ink);
+    background: white;
+    font: 600 14px/1.25 system-ui, sans-serif;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5cqi;
+    padding: 1.5cqi;
+    border: 1px solid #dedfe3;
+    border-radius: 16px;
+    box-shadow: 0 2px 5px #1317220c;
+  }
+  .panel {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.8cqi;
+    border: 1px solid #e1e3e6;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px #1317220c;
+  }
+  .board [hidden] { display: none; }
+  .clock { justify-content: center; text-align: center; }
+  .face {
+    display: block;
+    width: 76%;
+    max-width: 390px;
+    margin-inline: auto;
+    aspect-ratio: 1;
+    text-anchor: middle;
+    fill: var(--ink);
+    font: 800 34px/1 system-ui, sans-serif;
+    user-select: none;
+    touch-action: none;
+    -webkit-user-select: none;
+  }
+  .labels { font-size: 24px; fill: #1f45b4; font-variant-numeric: tabular-nums; }
+  .hand { cursor: grab; stroke-linecap: round; outline: none; }
+  .hit { stroke: transparent; stroke-width: 48; stroke-linecap: butt; }
+  .hand:focus-visible .hit { stroke: #6292ff60; }
+  .dragging, .dragging .hand { cursor: grabbing; }
+  .readout {
+    min-height: max(54px, 13cqi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    font-weight: 800;
+    padding-block: 5px;
+  }
+  .digital { font-size: clamp(34px, 9.8cqi, 56px); }
+  .words { color: #1f45b4; font-size: clamp(16px, 5cqi, 24px); }
+  .digital:not([hidden]):has(+ .words:not([hidden])) { font-size: clamp(25px, 6.5cqi, 36px); }
+  .controls { display: grid; gap: 7px; margin: 3px 0; }
+  .row, .pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(4px, 1.45cqi, 9px);
+  }
+  button, select {
+    font: 600 clamp(13px, 3.3cqi, 16px)/1.1 system-ui, sans-serif;
+    white-space: nowrap;
+    background: white;
+    color: var(--ink);
+    cursor: pointer;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    min-height: 42px;
+    padding: 0.5em 0.66em;
+    touch-action: manipulation;
+  }
+  select { padding-inline: 0.4em; }
+  button[aria-pressed="true"] { background: #eaf0ff; color: #1f45b4; border-color: #7797ec; }
+  [data-random], [data-next]:enabled { background: var(--blue); color: white; border-color: var(--blue); }
+  button:disabled { background: #f7f8fa; color: #767d89; cursor: default; }
+  :is(button, select, .scene):focus-visible { outline: 3px solid #194bb7; outline-offset: 2px; }
+  button:active:enabled { transform: translateY(1px); }
+  @media (hover: hover) {
+    button:hover:enabled, select:hover { box-shadow: 0 0 0 2px #2b5ce647; }
+  }
+
+  .paper {
+    flex: 1;
+    display: grid;
+    background: #f5f8ef;
+    border-top: 1.8cqi solid #2b5b4a;
+    border-radius: 7px;
+    color: #213b35;
+  }
+  .slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5cqi 6cqi 6cqi;
+    gap: 2cqi;
+    letter-spacing: -0.022em;
+  }
+  .title { color: #214d41; font-size: 7.85cqi; font-weight: 800; letter-spacing: -0.035em; line-height: 1.12; }
+  .scene { display: block; }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .problem { font-weight: 500; font-size: 5.4cqi; line-height: 1.4; }
+  .problem b { font-weight: 750; white-space: nowrap; }
+  .prompt { font-size: 4.55cqi; font-weight: 500; padding: 4cqi; border-radius: 3cqi; background: #dceccc; }
+  .prompt b { display: block; font-size: 5.9cqi; font-weight: 800; color: #204d3f; margin-bottom: 1cqi; }
+  .pager { padding-top: 10px; gap: 4cqi; }
+  .pager button { display: inline-flex; align-items: center; gap: .1em; padding-inline: .9em; }
+  .pager svg { width: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.3; }
+  .count { font-size: clamp(14px, 3.7cqi, 18px); font-variant-numeric: tabular-nums; }
+  @container (max-width: 425px) {
+    button, select { padding-inline: .44em; }
+    .pager button { padding-inline: .6em; }
+    .row { gap: 4px; }
+  }
+  @container (max-width: 360px) {
+    .row:last-child { display: grid; grid-template-columns: 1fr 1fr; }
+    .row:first-child { flex-wrap: nowrap; }
+    .row:first-child button { white-space: normal; flex: 1; }
+    .pager { gap: 6px; }
+  }
+  @container lesson (max-width: 692px) {
+    .board { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 8px; }
+    .panel { padding: 7px; }
+    .handout { grid-row: 1; }
+    .face { width: min(85%, 310px); }
+    .slide { display: grid; grid-template-columns: 1fr 33%; gap: 9px; padding: 3.5cqi 4cqi; align-items: center; }
+    .title { font-size: clamp(19px, 6cqi, 27px); }
+    .problem, .prompt { grid-column: 1 / -1; }
+    .problem { font-size: clamp(16px, 5.4cqi, 22px); }
+    .prompt { padding: 2.5cqi 3cqi; font-size: clamp(14px, 4.55cqi, 18px); }
+    .prompt b { font-size: clamp(17px, 5.65cqi, 23px); }
+  }
+</style>

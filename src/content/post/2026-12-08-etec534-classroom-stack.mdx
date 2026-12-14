@@ -1,0 +1,171 @@
+---
+title: "ETEC 534: EdTechDev - Classroom Stack"
+description: "A quick introduction, tour and reflection of Classroom Stack - an open source app I built to help me organize my workflows of digital tools and resources for my lessons on a classroom smartboard."
+publishDate: 2026-12-08T12:00:00
+tags: ["etec534"]
+---
+
+import Disclosure from "../../components/blocks/Disclosure.astro";
+import ElapsedTimeFigure from "../../components/etec534/ElapsedTimeFigure.astro";
+
+## Overview 
+
+For my ETEC 534 final project, I built [Classroom Stack](https://classroomstack.com/), a free app that lets me curate my own teaching files and classroom tools side by side to create classroom smart board experiences without them being publicly available on the internet. With Classroom Stack I can arrange a few screens in the order I'd teach the lesson and save them together as a *stack* to use again in the future.
+
+<video
+    controls
+    preload="metadata"
+    playsinline
+    class="w-full rounded-lg shadow-lg"
+    poster="/videos/etec534-classroom-stack.jpg"
+>
+    <source src="/videos/etec534-classroom-stack.mp4" type="video/mp4" />
+    <track kind="captions" src="/videos/etec534-classroom-stack.vtt" srclang="en" label="English" />
+    Your browser does not support the video tag.
+</video>
+
+<Disclosure title="What's in the video">
+
+- 0:00 Introducing Classroom Stack
+- 0:25 Why I built it
+- 1:00 Choosing which tools to keep
+- 1:36 Number lines, fraction strips and base-ten blocks
+- 2:04 Making a poster and keeping track of who's finished
+- 2:31 A lesson on heat and matter
+- 3:07 How I built the app
+- 3:55 What I'd like to try with my class
+- 4:11 Would it work for another teacher?
+
+</Disclosure>
+
+## Why I built it
+
+EdTech tools often are riddled with subscriptions, accounts, privacy issues, or advertisements. Sometimes when all I wanted was a digital die or a short YouTube video, I'd end up having to navigate around an ad by accident. Other times I'd have a screenshot of the handout we were working on in a Paint program, a visual timer or analog clock tool in another, and I would have to switch back and forth to go from tabs of tools as I went from one lesson to another, inadvertently disrupting the flow between subjects as I switched back and forth to find what I needed.
+
+Based on the limitations of other web apps I found like <a href="https://classroomscreen.com/" target="_blank" rel="noopener noreferrer">Classroomscreen</a>, I drew inspiration from their concept and how they compiled digital tools together in order to provide teachers with a browser-based PowerPoint-like experience and decided to pursue my own version where I had more freedom and control over the materials and functionality of the app itself with something I publish as open source.
+
+For example, in Figure 1, I could set the clock to 2:50 and ask a student to advance it by 20 minutes. With a dry-erase marker and a clock face in a plastic sleeve, I might have to clarify where a student intended the hands to point. Here, I can restrict their movement to five-minute intervals, having students count by fives as they advance the clock. At 3:00, I could ask how much time has elapsed and how much remains, with the original question still visible beside the clock.
+
+<ElapsedTimeFigure />
+
+## Try it
+
+One benefit of Classroom Stack is that you can [build a stack](https://app.classroomstack.com/?workspace&build) without an account and it will be saved through your browser. You could even plan your stack of tools at home and then import what you've created onto a different computer all without any of your data being stored on a server or being public if you've included any participation tracker tools or student names. 
+
+As Classroom Stack is and will remain open source, a teacher can always contribute their modules, stacks of tools, or resources for others to collaborate on, or design their own widgets and curricular resources specific to their teachable areas. Within the source [code](https://github.com/Jeremy-Sheeshka/classroomstack), I have included documentation to inform AI coding assistants how the application works in order to help future developments and have included [instructions for running your own copy](https://github.com/Jeremy-Sheeshka/classroomstack/blob/main/docs/run-it-yourself.md) on GitHub for those teachers who are interested in running the application themselves. I welcome contributions from other teachers and developers alike through a GitHub pull request, or by creating a subject- or grade-specific fork of the project to share with others.
+
+## Reflection
+
+### Learning from other designs and designers
+
+I started by having AI analyze how paid competitor tools like Classroomscreen and TeacherStack worked. I liked how Classroomscreen let me arrange tools on the board, though I wanted to save my own handouts alongside them, as in Figure 1.
+
+### Assets
+
+Working independently, I decided on the scope and layout and had AI generate most of the code and graphics. I borrowed ideas for the collapsible sidebars and colours from <a href="https://monday.com/" target="_blank" rel="noopener noreferrer">monday.com</a> and adapted a Boggle-style letter grid so students could swipe across neighbouring numbers to make ten. In my presentation, I paired a Bill Nye clip with a Super Simple Sheets handout.
+
+### Up-skilling
+
+Having barely used Vue.js, I asked Claude Code to explain how the components fit together. I tested what the browser saved locally by exporting and restoring backups.
+
+I'd set out to learn more about programming and web infrastructure, though I got considerably more practice directing AI and troubleshooting its code than writing it myself. Thinking about Franklin (1990) on prescriptive technologies, I wonder how many of the steps I'd assigned to Claude Code I could carry out myself.
+
+### Purpose and form
+
+McLuhan and McLuhan's (1988) idea of reversal came to mind when I had over a hundred tools cluttering up the interface I'd set out to simplify. With each tool as a separate Vue component, removing one was easier than deciding which ones to keep.
+
+### Audience
+
+Depending on the classroom, I might have a keyboard and mouse at my desk and only a touchscreen at the smartboard. In trying to accommodate for this, I designed the clock in Figure 1 so that a student could move the hands by touch or, if dragging is difficult, count by fives using the arrow keys. For a student still making the connection between the numbers on an analog clock and the minutes they represent, I could also toggle the minute labels on or off depending on how much guidance they need.
+
+### Aha!
+
+Of the tools I'd share with my teaching friends, I'd start with *Grow a tree*, inspired by a Discord bot where everyone waters the same tree. In my Three.js version, students could tap the board as they finish their journal entries, showing the class's progress without displaying anyone's name.
+
+### Metatheory
+
+In my proposal, I drew on de Castell et al.'s (2014) idea of building capacity, assuming that making Classroom Stack open source would give teachers more control over it. Having needed so much help from Claude Code myself, I'm not sure how I'd expect another teacher to build their own tools without it.
+
+Paring down the tools made Postman's (1992) point about bias come to life for me, as I was using what I'd reach for partway through a lesson to decide what belonged on somebody else's smartboard.
+
+I think I came closer to Illich's (1973) idea of a convivial tool by letting teachers decide what goes on their own screens than I did by making the code available on GitHub.
+
+<Disclosure title="AI &amp; Tooling Disclosure" variant="warning" class="mt-12">
+
+For this project, I was interested in seeing how far I could get in developing a web application with what I already knew about web hosting and prompting AI. I used Claude Code (Anthropic, 2026) to write most of the code, tests and documentation under my direction and Codex (OpenAI, 2026) to revise the interface, test it using Playwright and make Figure 1 interactive.
+
+Much of my process involved trying out what AI had generated and explaining what I wanted changed, right down to the logo, icons and animations. One aspect of this that was new to me was learning to leave instructions for AI within the project itself. For example, the `SKILL.md` file I included in Classroom Stack prompts a coding assistant to ask a teacher when they'd use a particular tool, what their students would see on the board and what they'd want remembered for the next lesson.
+
+I also had Claude help me draft my script, assemble the slides and record the app demonstrations. I revised the script and recorded my own narration. I used Claude and Codex as sounding boards in relating my experiences to the course readings and had both assist me in drafting and revising the reflection. I also used Codex to check my references and help write the overview and this disclosure.
+
+</Disclosure>
+
+## References
+
+<div class="mt-8 flex flex-col gap-4 border-t border-gray-200 pt-8 text-sm leading-relaxed text-gray-700 dark:border-gray-700 dark:text-gray-300">
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>Anthropic. (2026).</b> <i>Claude Code</i> (Claude Opus 5.5 version) [AI coding assistant]. <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://claude.com/claude-code</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>Bill Nye. (2009, April 8).</b> <i>Bill Nye the Science Guy on heat</i> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=f1eAOygDP5s" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://www.youtube.com/watch?v=f1eAOygDP5s</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>Classroomscreen B.V. (n.d.).</b> <i>Classroomscreen</i> [Web application]. Retrieved December 8, 2026, from <a href="https://classroomscreen.com" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://classroomscreen.com</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>de Castell, S., Droumeva, M., &amp; Jenson, J. (2014).</b> Building as interface: Sustainable educational ecologies. <i>MedienPädagogik: Zeitschrift für Theorie und Praxis der Medienbildung</i>, <i>24</i>, 75–93. <a href="https://doi.org/10.21240/mpaed/24/2014.09.08.X" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://doi.org/10.21240/mpaed/24/2014.09.08.X</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>Franklin, U. (1990).</b> <i>The real world of technology</i>. CBC Enterprises.
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>Illich, I. (1973).</b> <i>Tools for conviviality</i>. Harper &amp; Row.
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>McLuhan, M., &amp; McLuhan, E. (1988).</b> <i>Laws of media: The new science</i>. University of Toronto Press.
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>monday.com. (n.d.).</b> <i>monday.com</i> [Web application]. Retrieved December 13, 2026, from <a href="https://monday.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://monday.com/</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>OpenAI. (2026).</b> <i>Codex</i> (GPT-6 version) [AI coding assistant]. <a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://openai.com/codex/</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>Postman, N. (1992).</b> <i>Technopoly: The surrender of culture to technology</i>. Knopf.
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>Super Simple Sheets. (n.d.).</b> <i>BC Grade 4 science: Matter changing phases</i> [Teaching resource]. Teachers Pay Teachers. <a href="https://www.teacherspayteachers.com/store/super-simple-sheets" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://www.teacherspayteachers.com/store/super-simple-sheets</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>TeacherStack. (n.d.).</b> <i>TeacherStack</i> [Web application]. Retrieved December 13, 2026, from <a href="https://teacherstack.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://teacherstack.com/</a>
+    </p>
+  </div>
+  <div class="flex gap-3">
+    <p class="m-0">
+      <b>three.js authors. (2026).</b> <i>Three.js</i> (Version 0.187.0) [JavaScript library]. <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://threejs.org/</a>
+    </p>
+  </div>
+</div>

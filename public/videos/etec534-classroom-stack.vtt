@@ -1,0 +1,281 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:04.239
+Hi everyone, I'm Jeremy, and I
+teach Grade 4/5 in Prince Rupert.
+
+00:00:04.259 --> 00:00:08.804
+For this assignment I built Classroom
+Stack, which is essentially a set of
+
+00:00:08.824 --> 00:00:13.203
+classroom tools I can put up on my
+smartboard to help me co-ordinate my
+
+00:00:13.223 --> 00:00:17.768
+own teaching files, where each lesson,
+tool and worksheet saves as a stack
+
+00:00:17.788 --> 00:00:20.552
+of screens I can present and come back to.
+
+00:00:20.572 --> 00:00:24.394
+The web-app can be found at
+classroomstack.com, check it out.
+
+00:00:25.183 --> 00:00:29.045
+What had me interested in building
+this was how often I'd end up jumping
+
+00:00:29.065 --> 00:00:32.927
+between websites for different things,
+accounts and tools like using the
+
+00:00:32.947 --> 00:00:35.839
+paint program to annotate
+something during a lesson.
+
+00:00:35.859 --> 00:00:39.672
+Sometimes Id open up something like
+a Dice to roll and it would come up
+
+00:00:39.692 --> 00:00:42.292
+with ads I didnt want
+to show my class either.
+
+00:00:42.312 --> 00:00:46.271
+The website Classroomscreen was really
+where this idea started for me, but
+
+00:00:46.291 --> 00:00:49.959
+I wanted to make something like it
+that was open source, which other
+
+00:00:49.979 --> 00:00:53.890
+teachers could use for free in their
+smartboard's browser or run as their
+
+00:00:53.910 --> 00:00:54.714
+own copy.
+
+00:00:54.734 --> 00:00:58.693
+To me, that's what de Castell et other
+mean by building rather than buying
+
+00:00:58.713 --> 00:00:59.518
+capacity.
+
+00:01:00.317 --> 00:01:06.360
+The biggest problem was that it was
+almost too easy to keep adding things,
+
+00:01:06.380 --> 00:01:11.980
+and at one point the app had well
+over a hundred tools, most of them
+
+00:01:12.000 --> 00:01:17.674
+things I'd never reach for, like an
+agenda I'd have to type in first,
+
+00:01:17.694 --> 00:01:23.441
+which to me is where a tool starts
+taking over a teacher's work rather
+
+00:01:23.461 --> 00:01:27.434
+than supplementing what
+they're already doing.
+
+00:01:27.454 --> 00:01:33.276
+So, it was then that I went back
+through and kept the ones I'd actually
+
+00:01:33.296 --> 00:01:35.051
+use in a lesson.
+
+00:01:35.850 --> 00:01:42.376
+For math, there's a number line where
+I can tap out jumps and then hide
+
+00:01:42.396 --> 00:01:49.005
+the labels to quiz, fraction strips
+where we can shade a half and see it
+
+00:01:49.025 --> 00:01:55.717
+matches two quarters, and base-ten
+blocks for building a number like 234.
+
+00:01:55.737 --> 00:02:02.263
+Each one works as soon as it opens,
+so there's nothing I have to set up
+
+00:02:02.283 --> 00:02:03.423
+first.
+
+00:02:04.217 --> 00:02:08.399
+For the class, there's a poster
+maker that takes one picture, like a
+
+00:02:08.419 --> 00:02:12.877
+colouring sheet, and blows it up across
+as many sheets of paper as I want
+
+00:02:12.897 --> 00:02:17.080
+for the wall, and a done list where
+students tap their own name when
+
+00:02:17.100 --> 00:02:21.613
+they've finished, which is basically
+the list I'd write on the whiteboard,
+
+00:02:21.633 --> 00:02:25.650
+except I always forget to write
+the names down when it gets busy.
+
+00:02:31.450 --> 00:02:34.527
+Here's an example lesson from
+my science unit on matter.
+
+00:02:34.547 --> 00:02:38.349
+The sheet I'd print for the class is
+already on the board, and i could,
+
+00:02:38.369 --> 00:02:42.317
+say, Add a resource like a youtube
+video on BILL NYE talking about on heat
+
+00:02:42.337 --> 00:02:46.237
+and matter, so the video sits right
+beside the same page the class has on
+
+00:02:46.257 --> 00:02:47.205
+their desks.
+
+00:02:47.225 --> 00:02:50.930
+If this was a video's notes, i could
+present it and annotate the work
+
+00:02:50.950 --> 00:02:54.124
+myself with a drawing tool as
+the clip plays on the board.
+
+00:03:07.483 --> 00:03:11.172
+Classroom Stack was primarily
+vibe coded by claude code under my
+
+00:03:11.192 --> 00:03:12.100
+direction.
+
+00:03:12.120 --> 00:03:15.397
+it was made open source, so
+anyone can see how it works.
+
+00:03:15.417 --> 00:03:19.569
+Each tool within it has been made as
+its own piece of View.js code, so it
+
+00:03:19.589 --> 00:03:23.433
+has a modular design where the
+tools fit together a bit like puzzle
+
+00:03:23.453 --> 00:03:27.451
+pieces, so someone can change one
+or take one out without touching the
+
+00:03:27.471 --> 00:03:28.739
+interface itself.
+
+00:03:28.759 --> 00:03:32.706
+since it's on a public GitHub
+repository, other teachers can take the
+
+00:03:32.726 --> 00:03:36.930
+pieces they want, or add their own to
+something else in the spirit of open
+
+00:03:36.950 --> 00:03:37.703
+source.
+
+00:03:37.723 --> 00:03:41.721
+there's a skill file inside the app
+so any teacher could ask their own
+
+00:03:41.741 --> 00:03:45.842
+local AI code assistant to build a
+tool that fits how they see this app,
+
+00:03:45.862 --> 00:03:49.860
+their style of teaching, or existing
+curriculum and digital tools they
+
+00:03:49.880 --> 00:03:53.827
+currently use to match the app and
+inform the coding assistant how it
+
+00:03:53.847 --> 00:03:54.496
+works
+
+00:03:55.283 --> 00:03:59.574
+In my own class, the next step is
+getting used to this being the tool I
+
+00:03:59.594 --> 00:04:03.830
+reach for, like for bingo, where it
+keeps the called numbers up on the
+
+00:04:03.850 --> 00:04:08.086
+board so I don't have to write each
+one on the whiteboard myself, or a
+
+00:04:08.106 --> 00:04:10.377
+quick game of Boggle on the board.
+
+00:04:11.150 --> 00:04:15.297
+My aim for this tool was to make a
+live-classroom teaching tool; something
+
+00:04:15.317 --> 00:04:19.362
+that would be saved locally on a
+teachers smart board or device and make
+
+00:04:19.382 --> 00:04:22.969
+it a free worth while alternative
+to thigns that already exist.
+
+00:04:22.989 --> 00:04:27.136
+with this they can save, export or
+import what they create, they can style
+
+00:04:27.156 --> 00:04:31.303
+the interface how they like and it
+will come back to later when they visit
+
+00:04:31.323 --> 00:04:32.319
+the web-app.
+
+00:04:32.339 --> 00:04:36.435
+What I don't know yet is whether
+another teacher would find this helpful,
+
+00:04:36.455 --> 00:04:40.348
+or even know where to begin cloning
+and building the tool themselves.
+
+00:04:40.368 --> 00:04:44.514
+while it provides a modular starting
+point for something more, im not sure
+
+00:04:44.534 --> 00:04:48.681
+yet if others would find it useful
+without curating the platform and their
+
+00:04:48.701 --> 00:04:52.085
+own stacks for subjects like
+chemistry or upper level math.
+
+00:04:52.105 --> 00:04:54.880
+regardless, check it out
+at classroomstack.com.
+
+00:04:54.900 --> 00:04:56.303
+Thanks for watching.
+
