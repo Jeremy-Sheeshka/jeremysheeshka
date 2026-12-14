@@ -58,47 +58,39 @@ As Classroom Stack is and will remain open source, a teacher can always contribu
 
 ### Learning from other designs and designers
 
-I started by having AI analyze how paid competitor tools like Classroomscreen and TeacherStack worked. I liked how Classroomscreen let me arrange tools on the board, though I wanted to save my own handouts alongside them, as in Figure 1.
+I started by having AI analyze how paid competitor tools like Classroomscreen and TeacherStack worked. I liked how Classroomscreen let me arrange tools on the board, though I wanted to save my own handouts alongside them, as I've demonstrated with the bus stop question in Figure 1.
 
 ### Assets
 
-Working independently, I decided on the scope and layout and had AI generate most of the code and graphics. I borrowed ideas for the collapsible sidebars and colours from <a href="https://monday.com/" target="_blank" rel="noopener noreferrer">monday.com</a> and adapted a Boggle-style letter grid so students could swipe across neighbouring numbers to make ten. In my presentation, I paired a Bill Nye clip with a Super Simple Sheets handout.
+Working independently, I decided on the scope and layout of Classroom Stack and had AI generate most of the code and graphics. I borrowed ideas for the collapsible sidebars and colours from <a href="https://monday.com/" target="_blank" rel="noopener noreferrer">monday.com</a> and adapted Boggle's letter grid so students could swipe across neighbouring numbers to make ten. In my presentation, I paired a Bill Nye clip with a Super Simple Sheets handout.
 
 ### Up-skilling
 
-Having barely used Vue.js, I asked Claude Code to explain how the components fit together. I tested what the browser saved locally by exporting and restoring backups.
+Having barely used Vue.js before, I asked Claude Code to walk me through how the components fit together. To see what the browser actually saved, I tried exporting and restoring backups.
 
-I'd set out to learn more about programming and web infrastructure, though I got considerably more practice directing AI and troubleshooting its code than writing it myself. Thinking about Franklin (1990) on prescriptive technologies, I wonder how many of the steps I'd assigned to Claude Code I could carry out myself.
+I'd set out to learn more about programming, though I got considerably more practice directing AI and troubleshooting the code it generated. Thinking about Franklin (1990) on prescriptive technologies, I have to wonder how many of the steps I'd assigned to Claude Code I could carry out myself.
 
 ### Purpose and form
 
-McLuhan and McLuhan's (1988) idea of reversal came to mind when I had over a hundred tools cluttering up the interface I'd set out to simplify. With each tool as a separate Vue component, removing one was easier than deciding which ones to keep.
+McLuhan and McLuhan's (1988) idea of reversal came to mind when I had over a hundred tools cluttering up the interface I'd set out to simplify. With each tool as a separate Vue.js component, removing ones I thought were unnecessary or non-usable became easier than deciding which ones to keep.
 
 ### Audience
 
-Depending on the classroom, I might have a keyboard and mouse at my desk and only a touchscreen at the smartboard. In trying to accommodate for this, I designed the clock in Figure 1 so that a student could move the hands by touch or, if dragging is difficult, count by fives using the arrow keys. For a student still making the connection between the numbers on an analog clock and the minutes they represent, I could also toggle the minute labels on or off depending on how much guidance they need.
+In Figure 1, students can move the clock hands by touch or, if dragging is difficult, count by fives using the arrow keys. I could leave the minute labels up initially and hide them as we work through the questions.
 
 ### Aha!
 
-Of the tools I'd share with my teaching friends, I'd start with *Grow a tree*, inspired by a Discord bot where everyone waters the same tree. In my Three.js version, students could tap the board as they finish their journal entries, showing the class's progress without displaying anyone's name.
+I'd start by showing my teaching friends *Grow a tree*, an idea I borrowed from a Discord bot. In my Three.js version, students could water the same tree as they finish their journal entries without anyone's name going up on the board.
+
+While it might be useful for me as a teacher to know who has finished an assignment, what purpose does it serve in having the rest of the class know? I also wonder whether a shared visualization like this might encourage participation from students who might otherwise leave an assignment unfinished, or whether it would simply introduce another form of pressure to finish.
 
 ### Metatheory
 
-In my proposal, I drew on de Castell et al.'s (2014) idea of building capacity, assuming that making Classroom Stack open source would give teachers more control over it. Having needed so much help from Claude Code myself, I'm not sure how I'd expect another teacher to build their own tools without it.
+In my proposal, I drew on de Castell et al.'s (2014) idea of building capacity, assuming that making Classroom Stack open source would give teachers more control over it. Having needed so much help from Claude Code myself, I'm not sure how I'd expect another teacher to start building their own tools without the same assistance, despite my attempts to accommodate for varying levels of technological experience.
 
 Paring down the tools made Postman's (1992) point about bias come to life for me, as I was using what I'd reach for partway through a lesson to decide what belonged on somebody else's smartboard.
 
 I think I came closer to Illich's (1973) idea of a convivial tool by letting teachers decide what goes on their own screens than I did by making the code available on GitHub.
-
-<Disclosure title="AI &amp; Tooling Disclosure" variant="warning" class="mt-12">
-
-For this project, I was interested in seeing how far I could get in developing a web application with what I already knew about web hosting and prompting AI. I used Claude Code (Anthropic, 2026) to write most of the code, tests and documentation under my direction and Codex (OpenAI, 2026) to revise the interface, test it using Playwright and make Figure 1 interactive.
-
-Much of my process involved trying out what AI had generated and explaining what I wanted changed, right down to the logo, icons and animations. One aspect of this that was new to me was learning to leave instructions for AI within the project itself. For example, the `SKILL.md` file I included in Classroom Stack prompts a coding assistant to ask a teacher when they'd use a particular tool, what their students would see on the board and what they'd want remembered for the next lesson.
-
-I also had Claude help me draft my script, assemble the slides and record the app demonstrations. I revised the script and recorded my own narration. I used Claude and Codex as sounding boards in relating my experiences to the course readings and had both assist me in drafting and revising the reflection. I also used Codex to check my references and help write the overview and this disclosure.
-
-</Disclosure>
 
 ## References
 
@@ -140,7 +132,7 @@ I also had Claude help me draft my script, assemble the slides and record the ap
   </div>
   <div class="flex gap-3">
     <p class="m-0">
-      <b>monday.com. (n.d.).</b> <i>monday.com</i> [Web application]. Retrieved December 13, 2026, from <a href="https://monday.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://monday.com/</a>
+      <b>monday.com. (n.d.).</b> <i>monday.com</i> [Web application]. Retrieved December 05, 2026, from <a href="https://monday.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">https://monday.com/</a>
     </p>
   </div>
   <div class="flex gap-3">
