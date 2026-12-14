@@ -1,0 +1,63 @@
+Jeremy Sheeshka · ETEC 543 video tour
+AI and report card writing in BC
+
+1. Read it aloud once
+
+Open report-card-tour.pptx in LibreOffice Impress. Open narration-transcript.docx
+in Writer or print its three pages. The seven numbered sections match the slides.
+Read the paragraphs aloud and change any phrase you wouldn’t say to a colleague.
+The transcript is also the script the recorder shows you. Save any edits before
+starting it. The original wording is in the PowerPoint speaker notes as well.
+
+The maximum is eight minutes. The 886-word script takes about 7:15–7:45 at
+120–125 words a minute with short pauses. Use these rough times to rehearse.
+Your recording determines how long each slide stays on screen.
+
+   0:00  Start with your Grade 4/5 class and the notes that become a learning update.
+   0:50  Describe the banks teachers keep. Explain why drafting and entry raised different questions for you.
+   1:45  Use the policy excerpt to explain what changed after the second search and why a wrong row matters.
+   3:00  On the framework excerpt, follow “Telling families” from SHEILA to the Ministry. Then use the entry-record row.
+   4:20  Explain how private wording can still be out of date. Give the four questions a little space.
+   5:20  Use the draft clauses to explain disclosure, the September family notice and when the district would recheck a tool.
+   6:30  Describe the coding judgment you’d revisit and the trial you’d like to do with colleagues.
+
+For slide 4, SHEILA sounds like the name Sheila. The 28 of 40 is the initial
+agreement between two runs of the same AI. The 0 of 40 counts how many
+comparisons supplied steps a teacher could use as written.
+
+If you need about 25 seconds back, you can shorten slide 2 to “Teachers I’ve
+met keep banks of comments and adapt them to each class. AI could adapt or
+draft that wording. Another tool could enter it into MyEducation BC. I wanted
+to know what I’d have to check and what the district would have to approve.”
+
+2. Record one slide at a time
+
+Open a terminal and paste this one command. It works from any folder on this computer.
+
+python3 ~/Desktop/jeremysheeshka/presentations/etec543-assignment2b/record-tour.py
+
+Press Enter to open the next slide’s script. When you’re ready, press Enter
+again to start the microphone. Read the paragraphs, then press Enter to stop.
+Try just your first sentence as a sound check. Type L and press Enter to listen,
+then R and Enter to record the full slide. After each slide, press Enter to
+keep the take. The video shows the slides and plays your voice.
+
+You can close with Q at the slide list and return later using the same command.
+To redo a saved slide, enter its number at the list. The earlier take stays
+available until you keep the replacement.
+
+3. Make the video and check it
+
+The slide list shows each saved take’s length and the combined time against
+8:00. If all seven takes are saved and you’re over, Enter opens your longest
+take. You can also choose any slide number to shorten. When the total fits,
+press Enter at the list to make the MP4.
+Find report-card-tour.mp4 in your home folder under Videos/ETEC543-tour.
+Play it once. Check that your introduction is audible, the slides change
+with the topic you’re talking about, and the last sentence finishes.
+If you changed your wording as you spoke, update narration-transcript.docx
+to match. The MP4 and that transcript are the two files to share with the class.
+
+The recorder uses the default PipeWire microphone and exports your saved
+PowerPoint with LibreOffice and FFmpeg. If a take sounds quiet, select your
+microphone in the desktop sound settings and try the first sentence again.
