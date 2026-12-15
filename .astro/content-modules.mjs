@@ -41,5 +41,6 @@ export default new Map([
 ["src/content/post/2026-11-23-etec543-assignment2b.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fpost%2F2026-11-23-etec543-assignment2b.mdx&astroContentModuleFlag=true")],
 ["src/content/post/2026-11-26-etec534-ip9.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fpost%2F2026-11-26-etec534-ip9.mdx&astroContentModuleFlag=true")],
 ["src/content/post/2026-11-28-etec534-ip3.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fpost%2F2026-11-28-etec534-ip3.mdx&astroContentModuleFlag=true")],
-["src/content/post/2026-12-08-etec534-classroom-stack.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fpost%2F2026-12-08-etec534-classroom-stack.mdx&astroContentModuleFlag=true")]]);
+["src/content/post/2026-12-08-etec534-classroom-stack.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fpost%2F2026-12-08-etec534-classroom-stack.mdx&astroContentModuleFlag=true")],
+["src/content/post/2026-12-10-etec534-ip9.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Fpost%2F2026-12-10-etec534-ip9.mdx&astroContentModuleFlag=true")]]);
 		
