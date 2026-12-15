@@ -1,78 +1,208 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets"; 
+import { Image } from "astro:assets";
+import classroomStack from "@/assets/images/projects/classroom-stack-home.png";
+import StackLogo from "@/assets/images/projects/classroom-stack.svg";
 import PageLayout from "@/layouts/Base.astro";
-import { collectionDateSort } from "@/utils/date";
-import Note from "@/components/note/Note.astro";
-import projectImg from "@/assets/jeremy/desktop.jpg"; 
-
-const allProjects = await getCollection("note");
-const sortedProjects = allProjects.sort(collectionDateSort);
 
 const meta = {
-    title: "Projects",
-    description: "A collection of my projects and ideas.",
+	title: "Projects",
+	description:
+		"Explore my projects, including Classroom Stack, a free app for building reusable lessons.",
 };
+
+const projects = [
+	{
+		title: "Classroom Stack",
+		href: "https://classroomstack.com/",
+		linkText: "Visit classroomstack.com",
+		description:
+			"I built this free, open-source app to put my teaching tools and handouts on one screen and save lessons for next time.",
+		cover: classroomStack,
+		alt: "Colourful icons surround “Plan. Stack. Teach.” on the Classroom Stack homepage.",
+		logo: StackLogo,
+		stacked: true,
+	},
+];
 ---
 
 <PageLayout meta={meta} themeColor="cream">
-    <div class="max-w-6xl mx-auto px-6 md:px-12 py-12 md:py-20">
-        <div class="grid md:grid-cols-[1.5fr_1fr] gap-12 items-start mb-24">
-            <div class="order-2 md:order-1 flex flex-col justify-center h-full space-y-6">
-                <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-[var(--theme-royal-blue)]" style="font-family: var(--font-display);">
-                    Projects
-                </h1>
-                <div class="prose prose-lg prose-cactus max-w-none leading-relaxed opacity-90">
-                    <p class="text-xl md:text-2xl font-medium leading-tight text-pretty">
-                        Here is where I'll share recent Projects I've been working on oneday. 
-                    </p>
-                </div>
-            </div>
+	<div class="mx-auto max-w-6xl px-6 py-8 md:px-12 md:py-14">
+		<h1
+			class="mb-8 text-5xl font-bold tracking-tight text-[var(--theme-royal-blue)] md:mb-12 md:text-7xl dark:text-indigo-300"
+		>
+			Projects
+		</h1>
 
-            <div class="order-1 md:order-2 flex justify-center md:justify-end">
-                <div class="relative group w-full">
-                    <div class="absolute inset-0 bg-[var(--theme-royal-blue)] rounded-xl translate-x-3 translate-y-3 -z-10 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-300"></div>
-                    <Image 
-                        src={projectImg} 
-                        alt="Jeremy's Desktop" 
-                        class="lene-filter w-full rounded-xl shadow-lg object-cover aspect-[3/2] md:aspect-[585/371] lg:aspect-[4/5] lg:max-w-xl"
-                        loading="eager"
-                    />
-                </div>
-            </div>
-        </div>
+		<ul class="gallery grid gap-6">
+			{
+				projects.map(
+					({ title, href, linkText, description, cover, alt, logo: Logo, stacked }, index) => {
+						const external = href.startsWith("https://");
+						const id = `project-${index}`;
 
-        {sortedProjects.length === 0 ? (
-            <div class="text-center py-20 border-2 border-dashed border-gray-200 rounded-xl">
-                <p class="text-xl opacity-60">Projects coming soon...</p>
-            </div>
-        ) : (
-            <ul class="grid md:grid-cols-2 gap-6">
-                {sortedProjects.map((project) => (
-                    <li class="group flex flex-col h-full border border-gray-200 dark:border-gray-700 rounded-2xl p-6 hover:shadow-xl hover:border-[var(--theme-royal-blue)] transition-all duration-300 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm">
-                        <div class="group-hover:text-[var(--theme-royal-blue)] transition-colors duration-300 mb-4">
-                             <Note note={project} as="h3" /> 
-                        </div>
-                        <p class="text-sm opacity-80 mb-6 line-clamp-3 leading-relaxed">
-                            {project.data.description || "No description available for this project."}
-                        </p>
-                        <div class="mt-auto pt-4 border-t border-dashed border-gray-200 dark:border-gray-700 flex justify-between items-center">
-                            <div class="flex gap-2">
-                                {/* Fixed: Added explicit string type to tag parameter */}
-                                {(project.data.tags || []).slice(0, 3).map((tag: string) => (
-                                    <span class="text-[10px] uppercase tracking-wider font-bold opacity-60 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-md">
-                                        #{tag}
-                                    </span>
-                                ))}
-                            </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[var(--theme-royal-blue)]">
-                                <path d="M5 12h14" />
-                                <path d="m12 5 7 7-7 7" />
-                            </svg>
-                        </div>
-                    </li>
-                ))}
-            </ul>
-        )}
-    </div>
+						return (
+							<li class="@container/card">
+								<a
+									href={href}
+									target={external ? "_blank" : undefined}
+									rel={external ? "noopener noreferrer" : undefined}
+									aria-labelledby={`${id}-title ${id}-link`}
+									aria-describedby={`${id}-description`}
+									class="group grid h-full grid-rows-[auto_1fr] overflow-hidden rounded-2xl bg-white shadow-lg outline-offset-6 focus-visible:outline-3 focus-visible:outline-current @2xl:grid-cols-2 @2xl:grid-rows-1 @4xl:grid-cols-[1.15fr_1fr] dark:bg-stone-800"
+								>
+									<div class="preview">
+										<div class:list={["screen", { stacked }]}>
+											<Image
+												src={cover}
+												alt={alt}
+												quality={90}
+												loading={index === 0 ? "eager" : "lazy"}
+												class="aspect-video w-full object-cover"
+											/>
+										</div>
+									</div>
+
+									<div class="@container flex flex-col items-start justify-center p-5 @xs:p-6 @md:p-9 @5xl:p-12">
+										{Logo && (
+											<Logo
+												aria-hidden="true"
+												class="project-logo -mt-2 mb-1 -ml-2 size-14 @xs:size-16"
+											/>
+										)}
+										<h2
+											id={`${id}-title`}
+											class="text-2xl font-bold tracking-tight @min-[16.5rem]:text-3xl @xs:text-4xl"
+										>
+											{title}
+										</h2>
+										<p
+											id={`${id}-description`}
+											class="mt-4 mb-7 text-base leading-relaxed text-pretty @xs:text-lg"
+										>
+											{description}
+										</p>
+										<span
+											id={`${id}-link`}
+											class="project-link inline-flex items-center gap-2 text-sm font-bold text-[var(--theme-royal-blue)] underline underline-offset-4 group-hover:decoration-2 @min-[16.5rem]:text-base dark:text-indigo-300"
+										>
+											{linkText}
+											{external && (
+												<>
+													<svg
+														aria-hidden="true"
+														width="18"
+														height="18"
+														viewBox="0 0 20 20"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="2"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													>
+														<path d="M4 16 16 4M5 4h11v11" />
+													</svg>
+													<span class="sr-only">(opens in a new tab)</span>
+												</>
+											)}
+										</span>
+									</div>
+								</a>
+							</li>
+						);
+					},
+				)
+			}
+		</ul>
+	</div>
 </PageLayout>
+
+<style>
+	@media (width >= 48rem) {
+		.gallery {
+			grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+		}
+	}
+
+	/* With an odd number of projects, feature the first above the tablet's two columns. */
+	@media (48rem <= width < 64rem) {
+		.gallery > li:first-child:nth-last-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.gallery > li:not(:only-child) .project-logo {
+		display: none;
+	}
+
+	@container card (width < 42rem) {
+		.project-link {
+			margin-top: auto;
+		}
+	}
+
+	.preview {
+		display: grid;
+		place-items: center;
+		background-color: var(--theme-royal-blue);
+		background-image: radial-gradient(#ffffff40 1px, transparent 1px);
+		background-size: 18px 18px;
+		padding: 11% 8%;
+	}
+
+	.preview:has(.stacked) {
+		padding-block: 13% 9%;
+	}
+
+	.gallery > li:nth-child(3n + 2) .preview {
+		background-color: #218477;
+	}
+
+	.gallery > li:nth-child(3n) .preview {
+		background-color: #dc8531;
+	}
+
+	.screen {
+		position: relative;
+		isolation: isolate;
+		width: 100%;
+		border-radius: 3% / 5%;
+	}
+
+	.screen img,
+	.screen::before,
+	.screen::after {
+		border-radius: inherit;
+		box-shadow: 0 8px 20px #0a195f33;
+	}
+
+	/* Echo the stacked cards in the Classroom Stack logo. */
+	.stacked::before,
+	.stacked::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: #e0442b;
+		transform: translate(-2%, -5%) rotate(7deg);
+	}
+
+	.stacked::after {
+		background: #f5b311;
+		transform: translate(2%, -5%) rotate(-5deg);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.screen::before,
+		.screen::after {
+			transition: rotate 250ms ease-out;
+		}
+
+		a:is(:hover, :focus-visible) .screen::before {
+			rotate: 4deg;
+		}
+
+		a:is(:hover, :focus-visible) .screen::after {
+			rotate: -4deg;
+		}
+	}
+</style>
