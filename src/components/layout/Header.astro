@@ -36,7 +36,8 @@ const logoText = "Jeremy  Sheeshka";
         {
             menuLinks.map((link) => (
                 <a
-                    aria-current={Astro.url.pathname === link.path ? "page" : false}
+                    aria-current={Astro.url.pathname === link.path ? "page" :
+                        link.path === "/projects/" && Astro.url.pathname.startsWith(link.path) ? "location" : false}
                     class="text-[12px] sm:text-sm font-bold uppercase tracking-[0.15em] opacity-70 hover:opacity-100 transition-all duration-300 ease-in-out nav-link whitespace-nowrap"
                     style="color: var(--header-text);" 
                     href={link.path}
@@ -81,12 +82,12 @@ const logoText = "Jeremy  Sheeshka";
         100%    { color: var(--header-text); }
     }
 
-    .nav-link[aria-current="page"] {
+    .nav-link:is([aria-current="page"], [aria-current="location"]) {
         opacity: 1;
         position: relative;
     }
     
-    .nav-link[aria-current="page"]::after {
+    .nav-link:is([aria-current="page"], [aria-current="location"])::after {
         content: '';
         position: absolute;
         bottom: -4px;

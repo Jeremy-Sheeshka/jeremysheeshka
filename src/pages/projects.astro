@@ -2,12 +2,13 @@
 import { Image } from "astro:assets";
 import classroomStack from "@/assets/images/projects/classroom-stack-home.png";
 import StackLogo from "@/assets/images/projects/classroom-stack.svg";
+import webDesign from "@/assets/images/projects/web-design/prince-rupert-desktop.png";
 import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
 	title: "Projects",
 	description:
-		"Explore my projects, including Classroom Stack, a free app for building reusable lessons.",
+		"Explore Classroom Stack and the websites I build for businesses on BC’s North Coast.",
 };
 
 const projects = [
@@ -21,6 +22,15 @@ const projects = [
 		alt: "Colourful icons surround “Plan. Stack. Teach.” on the Classroom Stack homepage.",
 		logo: StackLogo,
 		stacked: true,
+	},
+	{
+		title: "Web Design",
+		href: "/projects/web-design/",
+		linkText: "View web design projects",
+		description:
+			"I build websites for small businesses on BC’s North Coast. Take a look at two Prince Rupert sites on desktop and mobile.",
+		cover: webDesign,
+		alt: "The Prince Rupert Web Design homepage with its fill-in-the-blank quote form.",
 	},
 ];
 ---
@@ -55,6 +65,10 @@ const projects = [
 											<Image
 												src={cover}
 												alt={alt}
+												width={cover.width}
+												height={Math.round((cover.width * 9) / 16)}
+												fit="cover"
+												position="top"
 												quality={90}
 												loading={index === 0 ? "eager" : "lazy"}
 												class="aspect-video w-full object-cover"

@@ -1,0 +1,310 @@
+---
+import { getImage, Image } from "astro:assets";
+import princeDesktop from "@/assets/images/projects/web-design/prince-rupert-desktop.png";
+import princeMobile from "@/assets/images/projects/web-design/prince-rupert-mobile.png";
+import carpenterDesktop from "@/assets/images/projects/web-design/carpenter-meghannb-desktop.webp";
+import carpenterMobile from "@/assets/images/projects/web-design/carpenter-meghannb-mobile.webp";
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	title: "Web Design",
+	description:
+		"Desktop and mobile designs for Prince Rupert Web Design and Carpenter MeghannB on BC’s North Coast.",
+};
+
+const sites = [
+	{
+		name: "Prince Rupert Web Design",
+		description:
+			"I wrote the quote form as a short introduction. Visitors fill in the blanks to say who they are, what they need and how to reach them.",
+		desktop: princeDesktop,
+		mobile: princeMobile,
+		alt: "Prince Rupert Web Design’s green homepage with a fill-in-the-blank quote form, a sample website and a list of services.",
+	},
+	{
+		name: "Carpenter MeghannB",
+		description:
+			"Meghann is a Red Seal carpenter in Prince Rupert. I put her services and quote request on the first screen so homeowners can get started on a phone.",
+		desktop: carpenterDesktop,
+		mobile: carpenterMobile,
+		alt: "Carpenter MeghannB’s homepage with a photo of a house and links to book a quote or explore carpentry services.",
+		href: "https://carpentermeghannb.ca/",
+	},
+];
+
+async function fullSize(src: ImageMetadata) {
+	if (src.format === "webp") return src.src;
+	return (await getImage({ src, format: "webp", quality: 92 })).src;
+}
+---
+
+<PageLayout meta={meta} themeColor="cream">
+	<div class="mx-auto max-w-6xl px-6 py-8 md:px-12 md:py-12">
+		<a
+			href="/projects/"
+			class="inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-offset-4"
+		>
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 20 20"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="M17 10H3m6-6-6 6 6 6"></path>
+			</svg>
+			All projects
+		</a>
+		<h1
+			class="mt-4 text-5xl font-bold tracking-tight text-[#176e60] md:text-7xl dark:text-teal-300"
+		>
+			Web Design
+		</h1>
+		<p class="mt-4 max-w-3xl text-xl leading-snug text-pretty md:text-2xl">
+			I work with small business owners on BC’s North Coast to plan and build their websites.
+		</p>
+
+		<div class="mt-9 grid gap-12 md:mt-12 md:grid-cols-2 md:gap-8">
+			{
+				sites.map(async ({ name, description, desktop, mobile, alt, href }) => (
+					<article class="flex min-w-0 flex-col">
+						<a
+							class="showcase group relative block rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-4"
+							href={await fullSize(desktop)}
+							data-mobile={await fullSize(mobile)}
+							data-site={name}
+							data-alt={alt}
+							aria-label={`Preview ${name} on desktop and mobile`}
+							aria-haspopup="dialog"
+						>
+							<Image
+								src={desktop}
+								alt=""
+								width={960}
+								height={540}
+								fit="cover"
+								position="top"
+								quality={90}
+								class="desktop"
+							/>
+							<Image
+								src={mobile}
+								alt=""
+								width={312}
+								height={664}
+								fit="cover"
+								position="top"
+								quality={90}
+								class="phone"
+							/>
+							<span class="absolute top-[5%] right-[4%] rounded-full bg-white p-2 text-stone-900 shadow-sm group-hover:bg-stone-900 group-hover:text-white">
+								<svg
+									aria-hidden="true"
+									width="18"
+									height="18"
+									viewBox="0 0 20 20"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" />
+								</svg>
+							</span>
+						</a>
+						<h2 class="mt-6 text-3xl font-bold tracking-tight text-balance">{name}</h2>
+						<p class="mt-3 mb-5 leading-relaxed text-pretty lg:text-lg">{description}</p>
+						<div class="mt-auto flex flex-wrap gap-x-6 gap-y-3 font-bold text-[var(--theme-royal-blue)] dark:text-indigo-300">
+							<a
+								href={await fullSize(desktop)}
+								class="preview-link underline underline-offset-4 hover:decoration-2"
+								aria-haspopup="dialog"
+							>
+								View screenshots<span class="sr-only"> of {name}</span>
+							</a>
+							{href && (
+								<a
+									href={href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center gap-1 underline underline-offset-4 hover:decoration-2"
+								>
+									Visit site<span class="sr-only"> for {name} (opens in a new tab)</span>
+									<svg
+										aria-hidden="true"
+										width="16"
+										height="16"
+										viewBox="0 0 20 20"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									>
+										<path d="M4 16 16 4M5 4h11v11" />
+									</svg>
+								</a>
+							)}
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+	<dialog
+		id="design-viewer"
+		aria-labelledby="viewer-title"
+		class="m-auto rounded-xl bg-white text-stone-900 shadow-xl dark:bg-stone-800 dark:text-white"
+	>
+		<div class="toolbar flex flex-wrap items-center gap-3 p-3 sm:gap-6 sm:px-5">
+			<h2 id="viewer-title" class="flex-1 font-bold text-balance sm:text-lg"></h2>
+			<div
+				role="group"
+				aria-label="Screen size"
+				class="order-last flex w-full rounded-lg bg-stone-100 p-1 sm:order-none sm:w-auto dark:bg-stone-950"
+			>
+				{
+					["Desktop", "Mobile"].map((view) => (
+						<button
+							type="button"
+							class="flex-1 cursor-pointer rounded-md px-4 py-2 text-sm font-semibold aria-pressed:bg-[#176e60] aria-pressed:text-white"
+							data-view={view}
+						>
+							{view}
+						</button>
+					))
+				}
+			</div>
+			<form method="dialog">
+				<button
+					type="submit"
+					autofocus
+					aria-label="Close preview"
+					class="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-black/10 dark:hover:bg-white/10"
+				>
+					<svg
+						aria-hidden="true"
+						width="24"
+						height="24"
+						viewBox="0 0 20 20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+					>
+						<path d="m4 4 12 12M16 4 4 16"></path>
+					</svg>
+				</button>
+			</form>
+		</div>
+		<div
+			class="viewport overflow-auto overscroll-contain bg-stone-200 dark:bg-stone-900"
+			tabindex="0"
+			role="region"
+			aria-label="Website screenshot"
+		>
+			<img class="mx-auto w-full" alt="" />
+		</div>
+	</dialog>
+</PageLayout>
+
+<style>
+	.showcase {
+		aspect-ratio: 1.65;
+		background-color: #a4d1c5;
+		background-image: radial-gradient(#1d3b3324 1px, transparent 1px);
+		background-size: 16px 16px;
+	}
+
+	article:nth-child(2) .showcase {
+		background-color: #b9cbdc;
+	}
+
+	.desktop,
+	.phone {
+		position: absolute;
+		border: 4px solid #182429;
+		box-shadow: 0 10px 18px -6px #0c1d2c55;
+	}
+
+	.desktop {
+		width: 82%;
+		top: 10%;
+		left: 6%;
+		border-radius: 2% / 3.5%;
+	}
+
+	.phone {
+		width: 20%;
+		right: 6%;
+		bottom: 7%;
+		border-radius: 12% / 6%;
+	}
+
+	#design-viewer {
+		width: min(72rem, 94vw);
+		max-height: 92dvh;
+	}
+
+	#design-viewer[open] {
+		display: flex;
+		flex-direction: column;
+	}
+
+	#design-viewer::backdrop {
+		background: #061514c9;
+	}
+
+	#design-viewer :focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: -3px;
+	}
+
+	:global(html:has(#design-viewer[open])) {
+		overflow: hidden;
+	}
+</style>
+
+<script>
+	const viewer = document.querySelector<HTMLDialogElement>("#design-viewer")!;
+	const title = viewer.querySelector("h2")!;
+	const viewport = viewer.querySelector<HTMLElement>(".viewport")!;
+	const screenshot = viewer.querySelector("img")!;
+	const controls = viewer.querySelectorAll<HTMLButtonElement>("[data-view]");
+	let current: HTMLAnchorElement;
+
+	function showView(view: string) {
+		const mobile = view === "Mobile";
+		screenshot.src = mobile ? current.dataset.mobile! : current.href;
+		screenshot.alt = current.dataset.alt!;
+		screenshot.style.maxWidth = mobile ? "390px" : "none";
+		viewport.scrollTop = 0;
+		for (const button of controls) {
+			button.setAttribute("aria-pressed", String(button.dataset.view === view));
+		}
+	}
+
+	for (const control of controls) {
+		control.addEventListener("click", () => showView(control.dataset.view!));
+	}
+
+	for (const link of document.querySelectorAll<HTMLAnchorElement>(".showcase, .preview-link")) {
+		link.addEventListener("click", (event) => {
+			if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			current = link.closest("article")!.querySelector<HTMLAnchorElement>(".showcase")!;
+			title.textContent = current.dataset.site!;
+			showView(matchMedia("(max-width: 639px)").matches ? "Mobile" : "Desktop");
+			viewer.showModal();
+		});
+	}
+
+	viewer.addEventListener("click", (event) => {
+		if (event.target === viewer) viewer.close();
+	});
+</script>
