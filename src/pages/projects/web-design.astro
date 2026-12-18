@@ -20,6 +20,8 @@ const sites = [
 		desktop: princeDesktop,
 		mobile: princeMobile,
 		alt: "Prince Rupert Web Design’s green homepage with a fill-in-the-blank quote form, a sample website and a list of services.",
+		mobileAlt:
+			"Prince Rupert Web Design on a phone: “Fast websites, built in Prince Rupert.”, the fill-in-the-blank quote form and a sample site for Carpenter MeghannB.",
 	},
 	{
 		name: "Carpenter MeghannB",
@@ -28,6 +30,8 @@ const sites = [
 		desktop: carpenterDesktop,
 		mobile: carpenterMobile,
 		alt: "Carpenter MeghannB’s homepage with a photo of a house and links to book a quote or explore carpentry services.",
+		mobileAlt:
+			"Carpenter MeghannB on a phone: “Functional Design. Artisan Quality. Heartfelt Care.” over a photo of a house, with Book a Quote and Explore Services buttons.",
 		href: "https://carpentermeghannb.ca/",
 	},
 ];
@@ -70,7 +74,7 @@ async function fullSize(src: ImageMetadata) {
 
 		<div class="mt-9 grid gap-12 md:mt-12 md:grid-cols-2 md:gap-8">
 			{
-				sites.map(async ({ name, description, desktop, mobile, alt, href }) => (
+				sites.map(async ({ name, description, desktop, mobile, alt, mobileAlt, href }, index) => (
 					<article class="flex min-w-0 flex-col">
 						<a
 							class="showcase group relative block rounded-2xl focus-visible:outline-3 focus-visible:outline-offset-4"
@@ -78,6 +82,7 @@ async function fullSize(src: ImageMetadata) {
 							data-mobile={await fullSize(mobile)}
 							data-site={name}
 							data-alt={alt}
+							data-mobile-alt={mobileAlt}
 							aria-label={`Preview ${name} on desktop and mobile`}
 							aria-haspopup="dialog"
 						>
@@ -89,6 +94,8 @@ async function fullSize(src: ImageMetadata) {
 								fit="cover"
 								position="top"
 								quality={90}
+								loading={index === 0 ? "eager" : "lazy"}
+								fetchpriority={index === 0 ? "high" : undefined}
 								class="desktop"
 							/>
 							<Image
@@ -99,6 +106,7 @@ async function fullSize(src: ImageMetadata) {
 								fit="cover"
 								position="top"
 								quality={90}
+								loading={index === 0 ? "eager" : "lazy"}
 								class="phone"
 							/>
 							<span class="absolute top-[5%] right-[4%] rounded-full bg-white p-2 text-stone-900 shadow-sm group-hover:bg-stone-900 group-hover:text-white">
@@ -278,10 +286,22 @@ async function fullSize(src: ImageMetadata) {
 	const controls = viewer.querySelectorAll<HTMLButtonElement>("[data-view]");
 	let current: HTMLAnchorElement;
 
+	// Shown again once the next screenshot has loaded (or failed to), so the last site's
+	// picture never sits under another site's name while a large file downloads.
+	const reveal = () => {
+		screenshot.style.visibility = "";
+	};
+	screenshot.addEventListener("load", reveal);
+	screenshot.addEventListener("error", reveal);
+
 	function showView(view: string) {
 		const mobile = view === "Mobile";
-		screenshot.src = mobile ? current.dataset.mobile! : current.href;
-		screenshot.alt = current.dataset.alt!;
+		const src = mobile ? current.dataset.mobile! : current.href;
+		if (screenshot.getAttribute("src") !== src) {
+			screenshot.style.visibility = "hidden";
+			screenshot.src = src;
+		}
+		screenshot.alt = mobile ? current.dataset.mobileAlt! : current.dataset.alt!;
 		screenshot.style.maxWidth = mobile ? "390px" : "none";
 		viewport.scrollTop = 0;
 		for (const button of controls) {
@@ -304,7 +324,12 @@ async function fullSize(src: ImageMetadata) {
 		});
 	}
 
+	// Close on a click on the backdrop, but not when a drag that started inside ends out there.
+	let pressedOnBackdrop = false;
+	viewer.addEventListener("pointerdown", (event) => {
+		pressedOnBackdrop = event.target === viewer;
+	});
 	viewer.addEventListener("click", (event) => {
-		if (event.target === viewer) viewer.close();
+		if (event.target === viewer && pressedOnBackdrop) viewer.close();
 	});
 </script>

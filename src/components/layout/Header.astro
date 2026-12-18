@@ -7,6 +7,9 @@ interface Props {
 
 const { themeColor = "cinnabar" } = Astro.props;
 const logoText = "Jeremy  Sheeshka";
+// The menu marks the page you're on ("page") and, below it, its section ("location"): a post marks
+// Blog and the web design page marks Projects. The trailing slash is added so /projects matches too.
+const here = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 ---
 
 <header 
@@ -36,8 +39,7 @@ const logoText = "Jeremy  Sheeshka";
         {
             menuLinks.map((link) => (
                 <a
-                    aria-current={Astro.url.pathname === link.path ? "page" :
-                        link.path === "/projects/" && Astro.url.pathname.startsWith(link.path) ? "location" : false}
+                    aria-current={here === link.path ? "page" : link.path !== "/" && here.startsWith(link.path) ? "location" : false}
                     class="text-[12px] sm:text-sm font-bold uppercase tracking-[0.15em] opacity-70 hover:opacity-100 transition-all duration-300 ease-in-out nav-link whitespace-nowrap"
                     style="color: var(--header-text);" 
                     href={link.path}
