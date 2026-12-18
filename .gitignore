@@ -31,7 +31,9 @@ pnpm-debug.log*
 .history/
 .env
 .env.*
-.astro/.astro/
+
+# Astro's generated types and content cache; `astro dev`, `astro sync` and `astro build` rebuild it
+.astro/
 
 # Quarto render cache and intermediates for the slide decks in presentations/
 .quarto-cache/

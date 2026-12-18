@@ -13,17 +13,15 @@ interface Props {
 	themeColor?: "cinnabar" | "royal-blue" | "bright-sun" | "green" | "cream";
 }
 
-const {
-	meta: { articleDate, description = siteConfig.description, ogImage, title },
-	themeColor = "cream",
-} = Astro.props;
+const { meta, themeColor = "cream" } = Astro.props;
+const { description = siteConfig.description } = meta;
 
 const themeClass = `bg-theme-${themeColor}`;
 ---
 
 <html lang={siteConfig.lang} class="scroll-smooth">
 	<head>
-		<BaseHead articleDate={articleDate} description={description} ogImage={ogImage} title={title} />
+		<BaseHead {...meta} description={description} />
 
 		<!-- Embed mode: hide site chrome when ?embed=1 is in the URL.
 		     The dashboard iframes blog posts chrome-less. -->

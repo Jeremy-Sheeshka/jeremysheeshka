@@ -25,6 +25,7 @@ import { readFileSync } from "node:fs";
 import { type CollectionEntry, render } from "astro:content";
 import Masthead from "@/components/blog/Masthead.astro";
 import WebMentions from "@/components/blog/webmentions/index.astro";
+import PostJsonLd from "@/components/PostJsonLd.astro";
 import BaseLayout from "./Base.astro";
 
 interface Props {
@@ -32,9 +33,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { ogImage, title, description, updatedDate, publishDate, webmentions } = post.data;
+const { ogImage, title, seoTitle, description, updatedDate, publishDate, webmentions } = post.data;
 const socialImage = ogImage ?? `/og-image/${post.id}.png`;
-const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
 
 const { remarkPluginFrontmatter } = await render(post);
 const readingTime: string = remarkPluginFrontmatter.readingTime;
@@ -60,12 +60,15 @@ try {
 
 <BaseLayout
     meta={{
-        articleDate,
+        articleDate: publishDate.toISOString(),
+        articleModified: updatedDate?.toISOString(),
         description,
         ogImage: socialImage,
-        title,
+        ogImageAlt: title,
+        title: seoTitle ?? title,
     }}
 >
+    <PostJsonLd post={post} image={socialImage} />
     <article class="grow break-words overflow-hidden" data-pagefind-body>
         <div class="me-top">
             <div id="blog-hero" class="me-masthead">

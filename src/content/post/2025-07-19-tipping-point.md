@@ -1,5 +1,6 @@
 ---
 title: "ETEC 511: Tipping Point"
+seoTitle: "ETEC 511: Tipping Point in educational technology"
 description: "A critical inquiry into a single instance where a newer educational technology displaces an older educational technology"
 publishDate: 2025-07-19
 tags: ["ETEC 511"]

@@ -86,8 +86,9 @@ const socialLinks = [
 							style="color: inherit;"
 							target="_blank"
 							rel={link.isMe ? "me" : "noreferrer noopener"}
+							aria-label={`${link.name} (opens in a new tab)`}
 						>
-							<svg viewBox={link.viewBox || "0 0 24 24"} class="h-5 w-5" fill={link.fill}>
+							<svg viewBox={link.viewBox || "0 0 24 24"} class="h-5 w-5" fill={link.fill} aria-hidden="true">
 								<path d={link.iconPath} fill-rule="evenodd" clip-rule="evenodd" />
 							</svg>
 						</a>

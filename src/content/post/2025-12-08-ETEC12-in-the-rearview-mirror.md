@@ -1,5 +1,6 @@
 ---
 title: "ETEC 512: Reflection"
+seoTitle: "ETEC 512 reflection: course materials and learning theories"
 description: "A quick reflection on ETEC512 course materials and learning theories."
 publishDate: 2025-12-08
 tags: ["ETEC 512"]

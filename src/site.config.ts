@@ -13,12 +13,14 @@ export const siteConfig: SiteConfig = {
             year: "numeric",
         },
     },
-    // Used as the default description meta property and webmanifest description
-    description: "Musician, Educator, and Technologist",
-    // HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48
-    lang: "en-GB",
+    // Used as the default description meta property, the RSS feed's description and the webmanifest description
+    description:
+        "I'm a musician and K-12 educator in Prince Rupert, BC. I write about education and technology and build classroom tools like Classroom Stack.",
+    // HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48.
+    // Canadian English; dates keep their en-GB format through `date.locale` above.
+    lang: "en-CA",
     // Meta property, found in src/components/BaseHead.astro L:42
-    ogLocale: "en_GB",
+    ogLocale: "en_CA",
     /* - Used to construct the meta title property found in src/components/BaseHead.astro L:11 
         - The webmanifest name found in astro.config.ts L:42
         - The link value found in src/components/layout/Header.astro L:35
@@ -28,6 +30,17 @@ export const siteConfig: SiteConfig = {
     // ! Please remember to replace the following site property with your own domain, used in astro.config.ts
     url: "https://jeremysheeshka.ca",
 };
+
+// The home page's title ("Jeremy Sheeshka • …") and the line on the site-wide share card.
+export const siteTagline = "Musician and educator in Prince Rupert, BC";
+
+// The author's profiles elsewhere, for the Person structured data (schema.org sameAs).
+// Keep in step with the footer's social links.
+export const sameAs = [
+    "https://github.com/Jeremy-Sheeshka",
+    "https://mastodon.social/@jsheeshka",
+    "https://www.youtube.com/@jeremysheeshka1023",
+];
 
 // Used to generate links in both the Header & Footer.
 export const menuLinks: { path: string; title: string }[] = [

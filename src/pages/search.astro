@@ -5,9 +5,11 @@ import { getAllPosts } from "@/data/post";
 
 const allPosts = await getAllPosts();
 
+// Results pages are thin and change with every query, so they stay out of search engines.
 const meta = {
     title: "Search Results",
     description: "Search results for the blog",
+    noindex: true,
 };
 ---
 

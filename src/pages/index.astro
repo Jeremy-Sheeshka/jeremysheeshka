@@ -1,21 +1,35 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { type CollectionEntry } from "astro:content";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 import homeImg from "@/assets/jeremy/sheeshka1400w.jpg";
 import PostPreview from "@/components/blog/PostPreview.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import { siteTagline } from "@/site.config";
+import { personNode, websiteNode } from "@/utils/jsonld";
 
-const roles = ["Hello there!"];
+// The page's h1: your greeting, then your name, so the heading says whose site this is.
+const roles = ["Hello there!", "I'm Jeremy Sheeshka."];
 
-const MAX_POSTS = 5; 
+const MAX_POSTS = 5;
 const allPosts = await getAllPosts();
 const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
 const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
+
+// Search results show "Jeremy Sheeshka • Musician and educator in Prince Rupert, BC" (see BaseHead),
+// described in the words of the introduction below.
+const meta = {
+    title: siteTagline,
+    description:
+        "I'm a musician and educator who occasionally writes. Inspired by jazz guitar and technology, I build tools and experiences that shape understanding.",
+};
+const portrait = await getImage({ src: homeImg, width: 800 });
 ---
 
-<PageLayout meta={{ title: "Home" }} themeColor="cream">
+<PageLayout meta={meta} themeColor="cream">
+    <JsonLd data={[websiteNode(), personNode(new URL(portrait.src, Astro.site).href)]} />
     <div class="w-full relative z-10 overflow-hidden">
         <div class="max-w-6xl mx-auto px-6 md:px-12 py-8 md:py-16 flex flex-col md:grid md:grid-cols-[1.5fr_1fr] md:grid-rows-[auto_auto] gap-x-12 gap-y-6 items-start relative z-10">
             <h1 class="text-3xl sm:text-6xl font-bold leading-[1.1] tracking-tight order-1 md:col-start-1 md:row-start-1">
@@ -30,6 +44,7 @@ const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
                     alt="Jeremy Sheeshka" 
                     class="lene-filter w-full rounded-xl shadow-2xl object-cover aspect-[3/2] md:aspect-[585/371] lg:aspect-[4/5] lg:max-w-xl"
                     loading="eager"
+                    fetchpriority="high"
                 />
             </div>
 

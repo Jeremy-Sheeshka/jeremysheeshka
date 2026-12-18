@@ -1,5 +1,6 @@
 ---
 title: "ETEC 510: Gen Exchange"
+seoTitle: "ETEC 510: Gen Exchange, a website for sharing skills and stories"
 description: "Stories. Skills. Connection. A website created aimed at empowering the exchange of skills and stories."
 publishDate: 2025-12-23
 tags: ["ETEC 510"]

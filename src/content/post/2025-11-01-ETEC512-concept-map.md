@@ -1,5 +1,6 @@
 ---
 title: "ETEC 512 - Concept Map"
+seoTitle: "ETEC 512 concept map: course concepts and themes in D3.js"
 description: "An exploration of the overarching concepts and themes found in ETEC512 using D3.JS"
 publishDate: 2025-11-01
 tags: ["ETEC 512"]

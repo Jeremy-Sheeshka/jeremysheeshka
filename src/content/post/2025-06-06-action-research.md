@@ -1,5 +1,6 @@
 ---
 title: "ETEC 500: Action Research"
+seoTitle: "ETEC 500: Action research, self-efficacy and musical competencies"
 description: "Pondering self efficacy, action research, and musical competencies"
 publishDate: 2025-06-06
 tags: ["ETEC 500"]

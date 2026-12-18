@@ -13,12 +13,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { ogImage, title, description, updatedDate, publishDate, webmentions, mentions } = post.data;
+const { ogImage, title, seoTitle, description, updatedDate, publishDate, webmentions } = post.data;
 const socialImage = ogImage ?? `/og-image/${post.id}.png`;
-const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
-
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
-const jsonLdImage = new URL(socialImage, Astro.site).href;
 
 const { headings, remarkPluginFrontmatter } = await render(post);
 const readingTime: string = remarkPluginFrontmatter.readingTime;
@@ -35,23 +31,15 @@ const prevPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentInde
 
 <BaseLayout
     meta={{
-        articleDate,
+        articleDate: publishDate.toISOString(),
+        articleModified: updatedDate?.toISOString(),
         description,
         ogImage: socialImage,
-        title,
+        ogImageAlt: title,
+        title: seoTitle ?? title,
     }}
 >
-    {mentions.length > 0 && (
-        <PostJsonLd
-            title={title}
-            description={description}
-            url={canonicalUrl}
-            datePublished={articleDate}
-            dateModified={updatedDate?.toISOString()}
-            image={jsonLdImage}
-            mentions={mentions}
-        />
-    )}
+    <PostJsonLd post={post} image={socialImage} />
     <article class="grow break-words overflow-hidden" data-pagefind-body>
         <div id="blog-hero" class="mb-12 px-6 sm:px-8 lg:px-12">
             <Masthead content={post} readingTime={readingTime} />

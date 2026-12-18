@@ -1,0 +1,15 @@
+---
+type Props = {
+	data: Record<string, unknown> | Record<string, unknown>[];
+};
+
+// Writes schema.org structured data. Several nodes go in one @graph.
+// "<" is escaped so a title can never close the script tag early.
+const { data } = Astro.props;
+const graph = Array.isArray(data)
+	? { "@context": "https://schema.org", "@graph": data }
+	: { "@context": "https://schema.org", ...data };
+const json = JSON.stringify(graph).replace(/</g, "\\u003c");
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

@@ -1,32 +1,50 @@
 ---
+/**
+ * BlogPosting and breadcrumb structured data for every post, whatever its layout.
+ * datePublished is the post's publishDate; dateModified comes only from updatedDate.
+ */
+import type { CollectionEntry } from "astro:content";
+import JsonLd from "@/components/JsonLd.astro";
 import { siteConfig } from "@/site.config";
+import { breadcrumbNode, ids, personRef } from "@/utils/jsonld";
+import { tagLabel } from "@/utils/seo";
 
 interface Props {
-	title: string;
-	description: string;
-	url: string;
-	datePublished: string;
-	dateModified?: string | undefined;
+	post: CollectionEntry<"post">;
+	/** The share card's address, relative or absolute. */
 	image: string;
-	mentions?: string[];
 }
 
-const { title, description, url, datePublished, dateModified, image, mentions = [] } = Astro.props;
+const { post, image } = Astro.props;
+const { title, description, publishDate, updatedDate, tags, mentions } = post.data;
 
-const structuredData = {
-	"@context": "https://schema.org",
+const origin = siteConfig.url.replace(/\/$/, "");
+// Always the /posts/ address, whichever route rendered the post.
+const url = `${origin}/posts/${post.id}/`;
+
+const article = {
+	"@id": `${url}#article`,
 	"@type": "BlogPosting",
-	headline: title,
+	author: personRef(),
+	datePublished: publishDate.toISOString(),
+	...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
 	description,
-	url,
-	mainEntityOfPage: { "@type": "WebPage", "@id": url },
-	datePublished,
-	...(dateModified ? { dateModified } : {}),
-	image,
-	author: { "@type": "Person", name: siteConfig.author },
-	publisher: { "@type": "Person", name: siteConfig.author },
+	headline: title,
+	image: [new URL(image, Astro.site).href],
+	inLanguage: siteConfig.lang,
+	isPartOf: { "@id": ids.blog, "@type": "Blog", name: `${siteConfig.title}: Blog`, url: `${origin}/posts/` },
+	...(tags.length ? { keywords: tags.map(tagLabel).join(", ") } : {}),
+	mainEntityOfPage: url,
 	...(mentions.length ? { mentions: mentions.map((name) => ({ "@type": "Person", name })) } : {}),
+	publisher: personRef(),
+	url,
 };
+
+const breadcrumbs = breadcrumbNode([
+	{ name: siteConfig.title, url: `${origin}/` },
+	{ name: "Blog", url: `${origin}/posts/` },
+	{ name: title, url },
+]);
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+<JsonLd data={[article, breadcrumbs]} />

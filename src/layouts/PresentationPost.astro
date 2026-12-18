@@ -23,6 +23,7 @@
  */
 import type { CollectionEntry } from "astro:content";
 import BaseHead from "@/components/BaseHead.astro";
+import PostJsonLd from "@/components/PostJsonLd.astro";
 import { siteConfig } from "@/site.config";
 
 interface Props {
@@ -30,7 +31,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, ogImage, updatedDate, publishDate, presentation } = post.data;
+const { title, seoTitle, description, ogImage, updatedDate, publishDate, presentation } = post.data;
 
 /*
  * Astro's dev server does not resolve a directory request against public/ the
@@ -44,7 +45,6 @@ const rawHref = presentation?.href ?? "/";
 const shell = presentation?.background ?? "#181511";
 const src = rawHref.endsWith("/") ? `${rawHref}index.html` : rawHref;
 const socialImage = ogImage ?? `/og-image/${post.id}.png`;
-const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
 const deckUrl = new URL(src, Astro.site ?? "https://example.com").href;
 ---
 
@@ -52,11 +52,14 @@ const deckUrl = new URL(src, Astro.site ?? "https://example.com").href;
 <html lang={siteConfig.lang} class="pp-root" style={`--shell:${shell}`}>
 	<head>
 		<BaseHead
-			articleDate={articleDate}
+			articleDate={publishDate.toISOString()}
+			articleModified={updatedDate?.toISOString()}
 			description={description}
 			ogImage={socialImage}
-			title={title}
+			ogImageAlt={title}
+			title={seoTitle ?? title}
 		/>
+		<PostJsonLd post={post} image={socialImage} />
 		<style is:global>
 			/*
 			 * The shell takes the deck's own surround colour from the first paint

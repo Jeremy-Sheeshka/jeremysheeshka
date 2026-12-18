@@ -18,9 +18,15 @@ export interface PaginationLink {
 }
 
 export interface SiteMeta {
+	/** When a post was first published (ISO 8601). */
 	articleDate?: string | undefined;
+	/** When a post was last substantially updated (ISO 8601), from `updatedDate`. */
+	articleModified?: string | undefined;
 	description?: string;
+	/** Keep the page out of search results (its links are still followed). */
+	noindex?: boolean;
 	ogImage?: string | undefined;
+	ogImageAlt?: string | undefined;
 	title: string;
 }
 

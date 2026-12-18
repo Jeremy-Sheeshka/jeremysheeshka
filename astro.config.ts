@@ -21,16 +21,31 @@ import { expressiveCodeOptions, siteConfig } from "./src/site.config";
 
 import react from "@astrojs/react";
 
+// Pages that shouldn't be in the sitemap: the search results page (noindex), the
+// ETEC 522 pitch pages for Cadenza and Curator (their layout marks them noindex), and
+// /cadenza-app/, which only forwards to the app.
+const notInSitemap = [/^\/search\/$/, /^\/cadenza\//, /^\/cadenza-app\/$/, /^\/curator\//];
+
 export default defineConfig({
     site: siteConfig.url,
     image: {
         // Allows Astro to optimize profile photos from webmentioners
         domains: ["webmention.io"],
     },
+    // Fallback pages for the old course tag addresses. Netlify answers these with a 301
+    // (public/_redirects); the pages cover any host that doesn't read that file.
+    redirects: {
+        "/tags/etec 500": "/tags/etec500/",
+        "/tags/etec 510": "/tags/etec510/",
+        "/tags/etec 511": "/tags/etec511/",
+        "/tags/etec 512": "/tags/etec512/",
+    },
     integrations: [
       expressiveCode(expressiveCodeOptions),
       icon(),
-      sitemap(),
+      sitemap({
+          filter: (page) => !notInSitemap.some((pattern) => pattern.test(new URL(page).pathname)),
+      }),
       // ✅ Ensure MDX uses the same Markdown pipeline (remark/rehype) as .md
       mdx({
           remarkPlugins: [remarkReadingTime, remarkDirective, remarkGithubCard, remarkAdmonitions],
@@ -44,7 +59,7 @@ export default defineConfig({
       robotsTxt(),
       webmanifest({
           name: siteConfig.title,
-          short_name: "Astro_Cactus",
+          short_name: "J. Sheeshka",
           description: siteConfig.description,
           lang: siteConfig.lang,
           icon: "public/icon.svg",
@@ -54,8 +69,9 @@ export default defineConfig({
               { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
           ],
           start_url: "/",
-          background_color: "#1d1f21",
-          theme_color: "#2bbc8a",
+          // The cream ground from global.css (the theme's dark grey and cactus green were left here)
+          background_color: "#edf1e7",
+          theme_color: "#edf1e7",
           display: "standalone",
           config: {
               insertFaviconLinks: false,

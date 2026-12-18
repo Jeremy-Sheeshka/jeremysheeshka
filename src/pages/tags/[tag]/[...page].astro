@@ -7,6 +7,7 @@ import Pagination from "@/components/Paginator.astro";
 import { getAllPosts, getTagMeta, getUniqueTags } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
+import { tagDescription, tagTitle, withPageNumber } from "@/utils/seo";
 
 export const getStaticPaths = (async ({ paginate }) => {
     const allPosts = await getAllPosts();
@@ -30,9 +31,11 @@ const tagMeta = await getTagMeta(tag);
 
 const TagContent = tagMeta ? (await render(tagMeta)).Content : null;
 
+// A tag's own entry in src/content/tag/ wins; otherwise "ETEC 534 posts" and a sentence about the course.
+const heading = tagMeta?.data.title ?? tagTitle(tag);
 const meta = {
-    description: tagMeta?.data.description ?? `View all posts with the tag - ${tag}`,
-    title: tagMeta?.data.title ?? `Posts about ${tag}`,
+    description: tagMeta?.data.description ?? tagDescription(tag),
+    title: withPageNumber(heading, page.currentPage),
 };
 
 const paginationProps = {
@@ -67,7 +70,7 @@ const paginationProps = {
         </nav>
 
         <h1 id="tag-heading" class="title mb-4 text-3xl capitalize">
-            {tagMeta?.data.title ?? `Posts about ${tag}`}
+            {heading}
         </h1>
 
         <div class="prose prose-sm prose-cactus mb-12 max-w-none">
