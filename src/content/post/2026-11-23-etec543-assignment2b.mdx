@@ -10,6 +10,33 @@ tags: ["etec543"]
 import Disclosure from "../../components/blocks/Disclosure.astro";
 import RefHighlight from "../../components/blocks/RefHighlight.astro";
 
+<div class="mb-10" data-pdf-skip>
+
+<video
+    controls
+    preload="metadata"
+    playsinline
+    class="w-full rounded-lg shadow-lg"
+    poster="/videos/etec543-assignment2b.jpg"
+>
+    <source src="/videos/etec543-assignment2b.mp4" type="video/mp4" />
+    <track kind="captions" src="/videos/etec543-assignment2b.vtt" srclang="en" label="English" />
+    Your browser does not support the video tag.
+</video>
+
+<Disclosure title="What's in the video">
+
+- 0:00 Why I chose this adventure
+- 2:10 What the literature says
+- 2:42 How I went about it
+- 3:46 What I found
+- 5:58 What this means
+- 6:51 What I learned, and what should happen next
+
+</Disclosure>
+
+</div>
+
 <div class="not-prose mb-6 text-sm leading-relaxed text-[var(--theme-text)]" data-pdf-skip>
   <p>See this report <a href="/etec543/assignment2b-report.pdf" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">as a PDF</a></p>
 </div>
